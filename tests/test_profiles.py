@@ -142,11 +142,14 @@ class SharedProfileTests(unittest.TestCase):
         self.assertFalse([r for r in self.rules if 'REJECT' in r or r.startswith(('AND,', 'OR,', 'NOT,'))])
 
     def test_domestic_dns_with_system_fallback(self):
-        # The carrier DNS timed out for proxy servers' names on mobile data; AliDNS first, DNSPod second, system last.
-        self.assertIn('\ndns-server = 223.5.5.5, 119.29.29.29\n', self.text)
+        # The carrier DNS timed out for proxy servers' names on mobile data (2026-11-02): AliDNS and DNSPod, over DoH
+        # since 2026-11-29 (owner's request), queried directly, never through a proxy; the system DNS stays the fallback.
+        self.assertIn('\ndns-server = https://dns.alidns.com/dns-query, https://doh.pub/dns-query\n', self.text)
         self.assertIn('\nfallback-dns-server = system\n', self.text)
         general = self.text.split('[General]\n')[1].split('\n\n')[0]
-        for foreign in ['1.1.1.1', '8.8.8.8', '8.8.4.4', '9.9.9.9', '208.67.222.222']:
+        self.assertNotIn('#proxy', general)
+        for foreign in ['1.1.1.1', '8.8.8.8', '8.8.4.4', '9.9.9.9', '208.67.222.222',
+                        'dns.google', 'cloudflare-dns.com', 'dns.quad9.net']:
             self.assertNotIn(foreign, general)
 
     def test_ipv6_enabled_and_preferred(self):
