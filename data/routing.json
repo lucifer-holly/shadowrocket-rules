@@ -11,6 +11,29 @@
       ]
     },
     {
+      "name": "GitHub（含 git 的 SSH，排在 22 端口直连之前；主人 2026-11-29 决定）",
+      "policy": "PROXY",
+      "before_ssh": true,
+      "domains": [
+        "github.com"
+      ]
+    },
+    {
+      "name": "Akamai（原配置的 DOMAIN-KEYWORD,aka 太宽，2026-11-29 经主人同意收窄成 Akamai 自己的域名）",
+      "policy": "PROXY",
+      "domains": [
+        "akamai.com",
+        "akamai.net",
+        "akamaiedge.net",
+        "akamaihd.net",
+        "akamaized.net",
+        "akamaitechnologies.com",
+        "akamaitech.net",
+        "akamaistream.net",
+        "akadns.net"
+      ]
+    },
+    {
       "name": "AI 应用、接口与登录验证",
       "policy": "PROXY",
       "domains": [
@@ -126,7 +149,6 @@
       "name": "开发与国际服务",
       "policy": "PROXY",
       "domains": [
-        "github.com",
         "githubusercontent.com",
         "github.io",
         "docker.com",

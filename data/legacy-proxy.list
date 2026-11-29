@@ -1,4 +1,5 @@
-# 旧主配置中全部 257 条显式 PROXY 规则：原样、原顺序保留。
+# 旧主配置中的显式 PROXY 规则：原样、原顺序保留。原有 257 条；DOMAIN-KEYWORD,aka 把名字含 aka 的国内网站也送去代理，
+# 2026-11-29 经主人同意删掉，改成 data/routing.json 里 Akamai 自己的域名，现为 256 条。
 # 生成的主配置把它们放在国内直连规则之前；不要在这里写私人地址或 DIRECT 规则。
 DOMAIN-SUFFIX,apple-relay.akamaized.net,PROXY
 DOMAIN-SUFFIX,apple-relay.apple.com,PROXY
@@ -83,7 +84,6 @@ DOMAIN-SUFFIX,clubhouseapi.com,PROXY
 DOMAIN-SUFFIX,clubhouse.pubnub.com,PROXY
 DOMAIN-SUFFIX,joinclubhouse.com,PROXY
 DOMAIN-SUFFIX,ap3.agora.io,PROXY
-DOMAIN-KEYWORD,aka,PROXY
 DOMAIN-KEYWORD,facebook,PROXY
 DOMAIN-KEYWORD,youtube,PROXY
 DOMAIN-KEYWORD,twitter,PROXY

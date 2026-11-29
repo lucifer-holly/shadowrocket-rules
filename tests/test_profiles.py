@@ -22,10 +22,22 @@ class SharedProfileTests(unittest.TestCase):
     def route(self, host, *args, **kwargs):
         return route_for_test(self.text, host, *args, **kwargs)
 
-    def test_all_257_original_proxy_rules_kept_in_order_before_domestic_direct(self):
-        self.assertEqual(len(self.legacy), 257)
-        positions = [self.rules.index(row) for row in self.legacy]
+    def test_original_proxy_rules_kept_in_order_before_domestic_direct(self):
+        # 257 originally; DOMAIN-KEYWORD,aka also caught mainland names such as kakamobi.com and chinakaoyan.com and
+        # was narrowed to Akamai's own domains with the owner's consent (2026-11-29).
+        self.assertEqual(len(self.legacy), 256)
+        # DOMAIN-SUFFIX,github.com,PROXY is emitted once, ahead of the SSH rule (owner's choice, 2026-11-29); the
+        # rest keep their original order.
+        early = set(self.rules[:self.rules.index(self.manual[0])])
+        self.assertTrue(all(row in self.rules for row in self.legacy))
+        positions = [self.rules.index(row) for row in self.legacy if row not in early]
         self.assertEqual(positions, sorted(positions))
+        self.assertNotIn('DOMAIN-KEYWORD,aka,PROXY', self.rules)
+        self.assertFalse([r for r in self.rules if r.startswith('DOMAIN-KEYWORD,') and 'aka' in r.split(',')[1]])
+        for host in ['a248.e.akamai.net', 'e1234.dscb.akamaiedge.net', 'example.akamaihd.net', 'example.akamaized.net',
+                     'www.akamai.com', 'a1.akadns.net']:
+            with self.subTest(host=host):
+                self.assertEqual(self.route(host, country='CN'), 'PROXY')
         self.assertLess(positions[-1], self.rules.index('DOMAIN-SUFFIX,apple.com,DIRECT'))
         self.assertLess(positions[-1], self.rules.index('DOMAIN-SUFFIX,qq.com,DIRECT'))
 
@@ -48,9 +60,10 @@ class SharedProfileTests(unittest.TestCase):
                 self.assertEqual(self.route(host, **kwargs), 'PROXY')
 
     def test_manual_direct_exceptions_stay_first(self):
-        # Only the Penn/WRDS proxy rules (before_ssh, 2026-11-29) come ahead of the manual exceptions.
+        # Only the Penn/WRDS and GitHub proxy rules (before_ssh, 2026-11-29) come ahead of the manual exceptions.
         start = self.rules.index(self.manual[0])
-        self.assertEqual(self.rules[:start], ['DOMAIN-SUFFIX,upenn.edu,PROXY', 'DOMAIN-SUFFIX,duosecurity.com,PROXY'])
+        self.assertEqual(self.rules[:start], ['DOMAIN-SUFFIX,upenn.edu,PROXY', 'DOMAIN-SUFFIX,duosecurity.com,PROXY',
+                                              'DOMAIN-SUFFIX,github.com,PROXY'])
         self.assertEqual(self.rules[start:start + len(self.manual)], self.manual)
         for host in ['update.code.visualstudio.com', 'vscode.download.prss.microsoft.com',
                      'www.tsinghua.edu.cn', 'meeting.tencentmeeting.cn', 'mail.yeah.net', 'www.xiaohongshu.com']:
@@ -66,13 +79,14 @@ class SharedProfileTests(unittest.TestCase):
             with self.subTest(host=host):
                 self.assertEqual(self.route(host, country='CN'), 'PROXY')
 
-    def test_ssh_goes_direct_except_penn_wrds(self):
-        # WRDS needs its fixed exit for SSH as well (server-side check, 2026-11-29): Penn's rules precede DST-PORT,22.
+    def test_ssh_goes_direct_except_penn_wrds_and_github(self):
+        # WRDS needs its fixed exit for SSH as well (server-side check, 2026-11-29), and the owner chose the proxy for
+        # GitHub's SSH the same day: their rules precede DST-PORT,22. Other servers' SSH stays direct.
         self.assertEqual(self.route('wrds-cloud.wharton.upenn.edu', 22), 'PROXY')
+        self.assertEqual(self.route('github.com', 22), 'PROXY')
+        self.assertEqual(self.route('ssh.github.com', 443), 'PROXY')
         self.assertEqual(self.route('example.net', 22), 'DIRECT')
-        # GitHub over SSH still goes direct; whether it should use the proxy too was put to the owner on 2026-11-29.
-        self.assertEqual(self.route('github.com', 22), 'DIRECT')
-        self.assertEqual(self.route('github.com', 443), 'PROXY')
+        self.assertEqual(self.route('raw.githubusercontent.com', 22), 'DIRECT')
         self.assertEqual(self.route('wrds-pgdata.wharton.upenn.edu', 9737), 'PROXY')
         # A server reached by IP on a custom SSH port: mainland addresses go direct via GEOIP, others use the proxy.
         self.assertEqual(self.route('192.0.2.10', 2222, destination_ip='192.0.2.10', country='CN'), 'DIRECT')

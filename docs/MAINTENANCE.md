@@ -10,7 +10,7 @@
 | `tools/plugin_import.py` | 从 fmz 插件快照提取静态 REJECT 域名/IP（构建时并入去广告①，与其他域名库一起去重）与 `reject` 系列重写（进 app-ads），按需收窄解密主机；从不导入脚本 |
 | `data/apps.json` | 15 个实验 App 模块的端点、解密主机、正样例和来源；`connection_rules` 是少数按网址和 User-Agent 拦的明文请求 |
 | `data/manual-direct.list` | 旧配置开头的手工直连例外，原样保留在主配置最前面；不写私人服务器 IP/私人域名 |
-| `data/legacy-proxy.list` | 旧配置全部 257 条显式 PROXY 规则，原样、原顺序，排在国内直连之前 |
+| `data/legacy-proxy.list` | 旧配置的显式 PROXY 规则，原样、原顺序，排在国内直连之前（原 257 条；`DOMAIN-KEYWORD,aka` 2026-11-29 经主人同意改成 `routing.json` 里 Akamai 的域名，现 256 条） |
 | `data/routing.json`、`tools/profiles.py` | 其余代理/直连分组、已改走代理的旧海外直连名单，以及主配置构建 |
 | `data/script-routes.json` | 原创响应过滤器的 3 个限定入口 |
 | `scripts/response-cleaner.js` | 原创 JSON 过滤代码，不访问网络、存储或凭据 |
