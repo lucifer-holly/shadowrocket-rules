@@ -1,11 +1,13 @@
 {
-  "description": "Curated public routing for the shared main configuration. Order in the generated [Rule]: manual-direct.list, legacy-proxy.list, PROXY groups, DIRECT groups, asn_direct, .cn, LAN, GEOIP,CN, FINAL. Personal server addresses and private domains are deliberately excluded.",
+  "description": "Curated public routing for the shared main configuration. Order in the generated [Rule]: PROXY groups marked before_ssh (ahead of the SSH port rule), manual-direct.list, legacy-proxy.list, the other PROXY groups, DIRECT groups, asn_direct, .cn, LAN, GEOIP,CN, FINAL. Personal server addresses and private domains are deliberately excluded.",
   "groups": [
     {
-      "name": "WRDS 网页、数据库与研究接口",
+      "name": "Penn、WRDS 与 Duo 两步验证（WRDS 需要固定出口；含 SSH，排在 22 端口直连之前）",
       "policy": "PROXY",
+      "before_ssh": true,
       "domains": [
-        "wharton.upenn.edu"
+        "upenn.edu",
+        "duosecurity.com"
       ]
     },
     {
@@ -32,7 +34,39 @@
         "statsigapi.net",
         "featuregates.org",
         "livekit.cloud",
-        "stripe.com"
+        "stripe.com",
+        "claudemcpcontent.com",
+        "cursor.com",
+        "cursor.sh",
+        "cursorapi.com",
+        "githubcopilot.com"
+      ]
+    },
+    {
+      "name": "Netflix（按要求走代理）",
+      "policy": "PROXY",
+      "domains": [
+        "netflix.com",
+        "netflix.net",
+        "nflximg.com",
+        "nflximg.net",
+        "nflxext.com",
+        "nflxso.net",
+        "nflxvideo.net"
+      ]
+    },
+    {
+      "name": "学术论文与数据库（按要求走代理）",
+      "policy": "PROXY",
+      "domains": [
+        "arxiv.org",
+        "jstor.org",
+        "nature.com",
+        "sciencedirect.com",
+        "springer.com",
+        "springerlink.com",
+        "ieee.org",
+        "wiley.com"
       ]
     },
     {
@@ -338,17 +372,17 @@
       "accuweather.com", "acm.org", "acs.org", "aip.org", "amd.com", "ams.org", "annualreviews.org",
       "aps.org", "ascelibrary.org", "asm.org", "asme.org", "astm.org", "bjango.com", "bmj.com",
       "booking.com", "bstatic.com", "cambridge.org", "cas.org", "clarivate.com", "ebscohost.com",
-      "emerald.com", "engineeringvillage.com", "gandi.net", "icevirtuallibrary.com", "ieee.org",
-      "imf.org", "iop.org", "ipv6-test.com", "jamanetwork.com", "java.com", "jhu.edu", "jstor.org",
-      "karger.com", "kaspersky-labs.com", "libguides.com", "mpg.de", "myilibrary.com", "nature.com",
+      "emerald.com", "engineeringvillage.com", "gandi.net", "icevirtuallibrary.com",
+      "imf.org", "iop.org", "ipv6-test.com", "jamanetwork.com", "java.com", "jhu.edu",
+      "karger.com", "kaspersky-labs.com", "libguides.com", "mpg.de", "myilibrary.com",
       "nvidia.com", "oecd-ilibrary.org", "oracle.com", "osapublishing.org", "oup.com", "ovid.com",
       "oxfordartonline.com", "oxfordbibliographies.com", "oxfordmusiconline.com", "pnas.org",
-      "proquest.com", "rsc.org", "sagepub.com", "sciencedirect.com", "scopus.com", "seafile.com",
-      "siam.org", "snapdrop.net", "spiedigitallibrary.org", "springer.com", "springerlink.com",
+      "proquest.com", "rsc.org", "sagepub.com", "scopus.com", "seafile.com",
+      "siam.org", "snapdrop.net", "spiedigitallibrary.org",
       "steam-chat.com", "steamcontent.com", "steamgames.com", "steampowered.com", "steamstat.us",
       "steamstatic.com", "steamusercontent.com", "tandfonline.com", "test-ipv6.com", "udacity.com",
       "un.org", "uni-bielefeld.de", "vmware.com", "weather.com", "webofknowledge.com", "westlaw.com",
-      "whatismyip.com", "wiley.com", "worldbank.org", "worldscientific.com", "crashlytics.com",
+      "whatismyip.com", "worldbank.org", "worldscientific.com", "crashlytics.com",
       "download.jetbrains.com", "speedtest.macpaw.com", "bilibili.tv",
       "animebytes.tv", "awesome-hd.me", "broadcasthe.net", "chdbits.co", "classix-unlimited.co.uk",
       "empornium.me", "gazellegames.net", "hdbits.org", "hdchina.org", "hdhome.org", "hdsky.me",

@@ -1,7 +1,7 @@
 {
   "app_modules": 15,
-  "base_rules": 151236,
-  "covered_by_parent": 13938,
+  "base_rules": 151209,
+  "covered_by_parent": 13923,
   "device_verified": false,
   "exceptions": [
     {
@@ -31,6 +31,10 @@
     {
       "reason": "Netflix 自己的域名（网页、接口、图片、视频、事件上报）；主人在配置模式下完全打不开 Netflix（2026-10-24），①曾拦 customerevents.netflix.com 和 logs.netflix.com，整棵放行，去广告规则不碰 Netflix",
       "rule": "DOMAIN-SUFFIX,analytics.netflix.net"
+    },
+    {
+      "reason": "Penn 和 WRDS（需要固定出口），2026-11-29",
+      "rule": "DOMAIN-SUFFIX,analytics.pmacs.upenn.edu"
     },
     {
       "reason": "Apple 登录、系统服务、App Store",
@@ -73,12 +77,32 @@
       "rule": "DOMAIN-SUFFIX,bootpreload.uve.weibo.com"
     },
     {
+      "reason": "必须可用的 AI 服务：整棵放行，上游列表拦过它的功能开关、统计子域名（如 statsig.anthropic.com、metrics.anthropic.com、bzr.openai.com、bzrcdn.openai.com），服务器那边 2026-11-29 检查",
+      "rule": "DOMAIN-SUFFIX,bzr.openai.com"
+    },
+    {
+      "reason": "必须可用的 AI 服务：整棵放行，上游列表拦过它的功能开关、统计子域名（如 statsig.anthropic.com、metrics.anthropic.com、bzr.openai.com、bzrcdn.openai.com），服务器那边 2026-11-29 检查",
+      "rule": "DOMAIN-SUFFIX,bzrcdn.openai.com"
+    },
+    {
       "reason": "支付",
       "rule": "DOMAIN-SUFFIX,c6.paypal.com"
     },
     {
       "reason": "Apple 登录、系统服务、App Store",
       "rule": "DOMAIN-SUFFIX,client-analytics-ingress.apay.apple.com"
+    },
+    {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,cmp-static.nature.com"
+    },
+    {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,cmp.nature.com"
+    },
+    {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,cmp.springer.com"
     },
     {
       "reason": "支付宝支付",
@@ -137,6 +161,14 @@
       "rule": "DOMAIN-SUFFIX,feedbackws.icloud.com"
     },
     {
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦",
+      "rule": "DOMAIN-SUFFIX,getui.com"
+    },
+    {
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦",
+      "rule": "DOMAIN-SUFFIX,getui.net"
+    },
+    {
       "reason": "Apple 登录、系统服务、App Store",
       "rule": "DOMAIN-SUFFIX,graffiti-tags.apple.com"
     },
@@ -163,6 +195,26 @@
     {
       "reason": "Netflix 自己的域名（网页、接口、图片、视频、事件上报）；主人在配置模式下完全打不开 Netflix（2026-10-24），①曾拦 customerevents.netflix.com 和 logs.netflix.com，整棵放行，去广告规则不碰 Netflix",
       "rule": "DOMAIN-SUFFIX,ichnaea-web.netflix.com"
+    },
+    {
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦",
+      "rule": "DOMAIN-SUFFIX,igexin.com"
+    },
+    {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,images.news.wiley.com"
+    },
+    {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,images.publishing.wiley.com"
+    },
+    {
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦",
+      "rule": "DOMAIN-SUFFIX,jpush.cn"
+    },
+    {
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦",
+      "rule": "DOMAIN-SUFFIX,jpush.io"
     },
     {
       "reason": "支付宝支付",
@@ -193,6 +245,14 @@
       "rule": "DOMAIN-SUFFIX,metrics-config.icloud.com"
     },
     {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,metrics-ieeexplore.ieee.org"
+    },
+    {
+      "reason": "必须可用的 AI 服务：整棵放行，上游列表拦过它的功能开关、统计子域名（如 statsig.anthropic.com、metrics.anthropic.com、bzr.openai.com、bzrcdn.openai.com），服务器那边 2026-11-29 检查",
+      "rule": "DOMAIN-SUFFIX,metrics.anthropic.com"
+    },
+    {
       "reason": "Apple 登录、系统服务、App Store",
       "rule": "DOMAIN-SUFFIX,metrics.apple.com"
     },
@@ -213,6 +273,14 @@
       "rule": "DOMAIN-SUFFIX,notes-analytics-events.apple.com"
     },
     {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,nsmeasure.jstor.org"
+    },
+    {
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦",
+      "rule": "DOMAIN-SUFFIX,onesignal.com"
+    },
+    {
       "reason": "Apple 登录、系统服务、App Store",
       "rule": "DOMAIN-SUFFIX,piwik-bz.apple.com"
     },
@@ -225,12 +293,20 @@
       "rule": "DOMAIN-SUFFIX,proxy.advp.apple.com"
     },
     {
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦",
+      "rule": "DOMAIN-SUFFIX,pubnub.com"
+    },
+    {
       "reason": "Netflix 自己的域名（网页、接口、图片、视频、事件上报）；主人在配置模式下完全打不开 Netflix（2026-10-24），①曾拦 customerevents.netflix.com 和 logs.netflix.com，整棵放行，去广告规则不碰 Netflix",
       "rule": "DOMAIN-SUFFIX,pulse.perfmetrics.netflix.com"
     },
     {
       "reason": "Safari「欺诈性网站警告」等安全浏览服务（中国大陆地区由腾讯提供，其他地区为 Google，经 Apple 转发）；拦掉后钓鱼网站不再提示",
       "rule": "DOMAIN-SUFFIX,safebrowsing.urlsec.qq.com"
+    },
+    {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,sdata.wiley.com"
     },
     {
       "reason": "微博开屏广告的 sdkad.php 接口：去广告⑤解密并改写返回，其他请求回空 JSON；被①拦掉就改写不了缓存",
@@ -245,6 +321,26 @@
       "rule": "DOMAIN-SUFFIX,securemetrics.apple.com"
     },
     {
+      "reason": "原配置为 ChatGPT 列出的错误上报主机（OpenAI 自己的 Sentry 项目）；只放这一台，不放行整个 sentry.io",
+      "rule": "DOMAIN-SUFFIX,sentry.io"
+    },
+    {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,sgtm.nature.com"
+    },
+    {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,sgtm.springer.com"
+    },
+    {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,smetrics-ieeexplore.ieee.org"
+    },
+    {
+      "reason": "必须可用的 AI 服务：整棵放行，上游列表拦过它的功能开关、统计子域名（如 statsig.anthropic.com、metrics.anthropic.com、bzr.openai.com、bzrcdn.openai.com），服务器那边 2026-11-29 检查",
+      "rule": "DOMAIN-SUFFIX,statsig.anthropic.com"
+    },
+    {
       "reason": "保留既有 AI 应用功能配置例外；不放行整个通用遥测域名树",
       "rule": "DOMAIN-SUFFIX,statsigapi.net"
     },
@@ -255,6 +351,10 @@
     {
       "reason": "Apple 登录、系统服务、App Store",
       "rule": "DOMAIN-SUFFIX,supportmetrics.apple.com"
+    },
+    {
+      "reason": "微信长连接，上游列表拦了它（服务器那边 2026-11-29 检查）；只放这一台",
+      "rule": "DOMAIN-SUFFIX,szlong.weixin.qq.com"
     },
     {
       "reason": "支付",
@@ -275,33 +375,41 @@
     {
       "reason": "Apple 登录、系统服务、App Store",
       "rule": "DOMAIN-SUFFIX,widgets.itunes.apple.com"
+    },
+    {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,wklwyt.springer.com"
+    },
+    {
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰",
+      "rule": "DOMAIN-SUFFIX,www7.springer.com"
     }
   ],
   "expired_observe_hosts": [],
   "imported_app_ads": {
     "fmz-blockads": {
-      "domains": 2585,
+      "domains": 2565,
       "dropped_bad_example": 7,
       "dropped_no_mitm": 154,
       "dropped_override": 3,
       "dropped_probe": 0,
-      "dropped_protected_domain": 20,
+      "dropped_protected_domain": 40,
       "mitm_hosts": 723,
       "networks": 34,
       "rewrites": 1121
     }
   },
-  "lite_rules": 81527,
+  "lite_rules": 81513,
   "observe_until": null,
   "observed_mitm_hosts": [],
-  "protected_removed": 68,
+  "protected_removed": 95,
   "response_routes": 3,
   "source_counts": {
     "anti-ad": 102599,
     "hagezi-light": 80727,
-    "plugin_domains": 2585
+    "plugin_domains": 2565
   },
-  "unique_before_policy": 165242,
+  "unique_before_policy": 165227,
   "url_rewrites": 19,
   "weibo_rewrites": 11,
   "weibo_script_paths": 34

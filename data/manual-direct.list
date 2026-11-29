@@ -6,7 +6,7 @@ DOMAIN-SUFFIX,edu.cn,DIRECT,extended-matching
 DOMAIN-SUFFIX,tencentmeeting.cn,DIRECT,extended-matching
 DOMAIN-SUFFIX,flagos.io,DIRECT,extended-matching
 DOMAIN-SUFFIX,xiaohongshu.com,DIRECT,extended-matching
-DOMAIN-SUFFIX,yeah.net,DIRECT,pre-matching,extended-matching
+DOMAIN-SUFFIX,yeah.net,DIRECT,extended-matching
 IP-CIDR,198.18.3.254/32,DIRECT
 DOMAIN-SUFFIX,update.code.visualstudio.com,DIRECT
 DOMAIN-SUFFIX,vscode.download.prss.microsoft.com,DIRECT

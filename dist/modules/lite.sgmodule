@@ -13210,7 +13210,6 @@ DOMAIN-SUFFIX,analytics.plus500.com,REJECT
 DOMAIN-SUFFIX,analytics.plutodev.de,REJECT
 DOMAIN-SUFFIX,analytics.pluut.nl,REJECT
 DOMAIN-SUFFIX,analytics.plygrnd.org,REJECT
-DOMAIN-SUFFIX,analytics.pmacs.upenn.edu,REJECT
 DOMAIN-SUFFIX,analytics.pmsrv.co,REJECT
 DOMAIN-SUFFIX,analytics.pnc.com,REJECT
 DOMAIN-SUFFIX,analytics.pnn.webformat.cloud,REJECT
@@ -19757,8 +19756,6 @@ DOMAIN-SUFFIX,bzl5mt-launches.appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,bzlhbajvnuatq.site,REJECT
 DOMAIN-SUFFIX,bzltavhalapzv.online,REJECT
 DOMAIN-SUFFIX,bznccvjyscopc.site,REJECT
-DOMAIN-SUFFIX,bzr.openai.com,REJECT
-DOMAIN-SUFFIX,bzrcdn.openai.com,REJECT
 DOMAIN-SUFFIX,bzrgbresuhvrw.space,REJECT
 DOMAIN-SUFFIX,bzsebjxmairza.site,REJECT
 DOMAIN-SUFFIX,bzssgwww.metric.osfm.org,REJECT
@@ -32481,8 +32478,6 @@ DOMAIN-SUFFIX,gettopple.com,REJECT
 DOMAIN-SUFFIX,gettopup.com,REJECT
 DOMAIN-SUFFIX,gettubetv.com,REJECT
 DOMAIN-SUFFIX,getui.cn,REJECT
-DOMAIN-SUFFIX,getui.com,REJECT
-DOMAIN-SUFFIX,getui.net,REJECT
 DOMAIN-SUFFIX,getupcholeic.cyou,REJECT
 DOMAIN-SUFFIX,getwagtail.com,REJECT
 DOMAIN-SUFFIX,getwebdoctor.com,REJECT
@@ -36304,7 +36299,6 @@ DOMAIN-SUFFIX,igbzdceraoqme.space,REJECT
 DOMAIN-SUFFIX,igdmxh-cdn-settings.appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,igdmxh-inapps.appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,igdmxh-launches.appsflyersdk.com,REJECT
-DOMAIN-SUFFIX,igexin.com,REJECT
 DOMAIN-SUFFIX,igfmarket.com,REJECT
 DOMAIN-SUFFIX,iggclodyvnnjq.space,REJECT
 DOMAIN-SUFFIX,iggroup.com.102.122.2o7.net,REJECT
@@ -38476,9 +38470,7 @@ DOMAIN-SUFFIX,jpmotorsperu.com,REJECT
 DOMAIN-SUFFIX,jppixel.adsafeprotected.com,REJECT
 DOMAIN-SUFFIX,jpqgntjhqguns.online,REJECT
 DOMAIN-SUFFIX,jptptukicludh.space,REJECT
-DOMAIN-SUFFIX,jpush.cn,REJECT
 DOMAIN-SUFFIX,jpush.html5.qq.com,REJECT
-DOMAIN-SUFFIX,jpush.io,REJECT
 DOMAIN-SUFFIX,jpwxjnyomybsx.website,REJECT
 DOMAIN-SUFFIX,jpzndzogbygbu.site,REJECT
 DOMAIN-SUFFIX,jq.andokewhedder.cfd,REJECT
@@ -46502,7 +46494,6 @@ DOMAIN-SUFFIX,metrics.alza.hu,REJECT
 DOMAIN-SUFFIX,metrics.alza.sk,REJECT
 DOMAIN-SUFFIX,metrics.amazonworkdocs.com,REJECT
 DOMAIN-SUFFIX,metrics.amiparis.com,REJECT
-DOMAIN-SUFFIX,metrics.anthropic.com,REJECT
 DOMAIN-SUFFIX,metrics.antonsiekmann.com,REJECT
 DOMAIN-SUFFIX,metrics.anvil.works,REJECT
 DOMAIN-SUFFIX,metrics.anytime.gr,REJECT
@@ -60642,7 +60633,6 @@ DOMAIN-SUFFIX,sdart.goatcounter.com,REJECT
 DOMAIN-SUFFIX,sdasteam.com,REJECT
 DOMAIN-SUFFIX,sdata.chatglm.cn,REJECT
 DOMAIN-SUFFIX,sdata.connection.com,REJECT
-DOMAIN-SUFFIX,sdata.wiley.com,REJECT
 DOMAIN-SUFFIX,sdb.amazonaws.com,REJECT
 DOMAIN-SUFFIX,sdc-agg.caissedesdepots.fr,REJECT
 DOMAIN-SUFFIX,sdc.allianz.de,REJECT
@@ -62463,7 +62453,6 @@ DOMAIN-SUFFIX,sgtm.myprotein.ro,REJECT
 DOMAIN-SUFFIX,sgtm.nabidka.canalplus.com,REJECT
 DOMAIN-SUFFIX,sgtm.narodni-divadlo.cz,REJECT
 DOMAIN-SUFFIX,sgtm.natfinans.se,REJECT
-DOMAIN-SUFFIX,sgtm.nature.com,REJECT
 DOMAIN-SUFFIX,sgtm.naturemade.com,REJECT
 DOMAIN-SUFFIX,sgtm.natuurmonumenten.nl,REJECT
 DOMAIN-SUFFIX,sgtm.negozipellizzari.it,REJECT
@@ -62676,7 +62665,6 @@ DOMAIN-SUFFIX,sgtm.sparvinduer.dk,REJECT
 DOMAIN-SUFFIX,sgtm.specialized.com,REJECT
 DOMAIN-SUFFIX,sgtm.splunk.com,REJECT
 DOMAIN-SUFFIX,sgtm.spotty.app,REJECT
-DOMAIN-SUFFIX,sgtm.springer.com,REJECT
 DOMAIN-SUFFIX,sgtm.springermedizin.de,REJECT
 DOMAIN-SUFFIX,sgtm.springernature.com,REJECT
 DOMAIN-SUFFIX,sgtm.springerprofessional.de,REJECT
@@ -63651,7 +63639,6 @@ DOMAIN-SUFFIX,smetric.schwabplan.com,REJECT
 DOMAIN-SUFFIX,smetric.sydneywater.com.au,REJECT
 DOMAIN-SUFFIX,smetric.trulia.com,REJECT
 DOMAIN-SUFFIX,smetrics-1elsevier-1com-12bhaa7dr00b4.han.helios-zentralbibliothek.de,REJECT
-DOMAIN-SUFFIX,smetrics-ieeexplore.ieee.org,REJECT
 DOMAIN-SUFFIX,smetrics.10.com.au,REJECT
 DOMAIN-SUFFIX,smetrics.1800contacts.com,REJECT
 DOMAIN-SUFFIX,smetrics.3cat.cat,REJECT
@@ -69100,7 +69087,6 @@ DOMAIN-SUFFIX,szinhaz.hu,REJECT
 DOMAIN-SUFFIX,szittai-cloud.goatcounter.com,REJECT
 DOMAIN-SUFFIX,szjtgitvjaxty.website,REJECT
 DOMAIN-SUFFIX,szkngudpzkgan.website,REJECT
-DOMAIN-SUFFIX,szlong.weixin.qq.com,REJECT
 DOMAIN-SUFFIX,szodaxdaslad.in,REJECT
 DOMAIN-SUFFIX,szorty.goatcounter.com,REJECT
 DOMAIN-SUFFIX,szqxvo.com,REJECT

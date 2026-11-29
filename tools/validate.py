@@ -7,7 +7,7 @@ import re
 from urllib.parse import urlsplit
 from common import ROOT,read_json,sha256,repo_base,load_inputs,load_policy,optimize,is_blocked,domain,within
 from build import run, imported_app_ads, blocking_inputs, weibo_routes, weibo_splash, YOUTUBE_ROUTE
-from profiles import sections as routing_sections
+from profiles import LEGACY_TITLE, sections as routing_sections
 
 FORBIDDEN_JS = re.compile(r'\b(?:eval|Function|fetch|XMLHttpRequest|require|import)\b|\$(?:httpClient|task|persistentStore|prefs|notification|notify)')
 
@@ -52,8 +52,9 @@ def check_public_profile(text, base, root=ROOT):
     if update_url not in text.splitlines():
         raise ValueError('missing persistent configuration update URL')
     parts = routing_sections(root)
-    legacy = parts[1][1]
-    first_direct_group = next(rows[0] for title, rows in parts[2:] if rows and rows[0].endswith(',DIRECT'))
+    at = [title for title, rows in parts].index(LEGACY_TITLE)
+    legacy = parts[at][1]
+    first_direct_group = next(rows[0] for title, rows in parts[at + 1:] if rows and rows[0].endswith(',DIRECT'))
     if any(row not in active for row in legacy) or first_direct_group not in active:
         raise ValueError('missing original mandatory proxy rules')
     if max(active.index(row) for row in legacy) > active.index(first_direct_group):

@@ -7,17 +7,22 @@ LAN_ROUTES = ('127.0.0.0/8', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '1
 # The original configuration's LAN rules, kept verbatim (they resolve domains that point at LAN hosts).
 ORIGINAL_LAN = ('192.168.0.0/16', '10.0.0.0/8', '172.16.0.0/12', '127.0.0.0/8')
 RULE_TYPES = {'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'USER-AGENT', 'IP-CIDR', 'IP-CIDR6', 'DST-PORT'}
+MANUAL_TITLE = '手工直连例外（原配置开头，优先于其余代理规则）'
+LEGACY_TITLE = '原配置全部显式代理规则（原样、原顺序）'
 GENERAL = [
     'bypass-system = true',
     'skip-proxy = 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local, captive.apple.com',
     'tun-excluded-routes = 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32, 239.255.255.250/32',
     # AliDNS and Tencent DNSPod: on mobile data the carrier's DNS timed out for some proxy servers' names, so nodes
     # answered latency tests but carried nothing; these two resolved them (owner's phone and Mac, 2026-11-02). Since
-    # 2026-11-29 (owner's request) the same two over DoH, DNS over HTTPS, so the carrier and the firewall can neither
-    # read the query names nor tamper with the answers. Shadowrocket asks both at once and takes the first answer.
-    # Domestic resolvers only: foreign ones are easily interfered with on the direct path. The system DNS stays the
-    # fallback after a failure or 2 seconds.
-    'dns-server = https://dns.alidns.com/dns-query, https://doh.pub/dns-query', 'fallback-dns-server = system',
+    # 2026-11-29 the same two over DoH, DNS over HTTPS, so the carrier cannot read the query names. The DoH servers are
+    # given by IP and the fallback is the same two resolvers in plain DNS, so nothing depends on the carrier's DNS
+    # (server-side check, 2026-11-29: DoH host names would need the system DNS to look them up first). AliDNS still
+    # answers blocked foreign names with fake addresses; routing sends those names to the proxy by domain anyway.
+    # Shadowrocket asks both at once and takes the first answer; the fallback applies after a failure or 2 seconds.
+    # Domestic resolvers only: foreign ones are easily interfered with on the direct path.
+    'dns-server = https://223.5.5.5/dns-query, https://1.12.12.12/dns-query',
+    'fallback-dns-server = 223.5.5.5, 119.29.29.29',
     # IPv6 first: AAAA answers win where the network has IPv6, IPv4 is used where it has none. Server logs confirmed
     # both on 2026-10-28 (the dual-stack node went over IPv6 on IPv6 broadband, over IPv4 with the Mac's IPv6 off).
     'ipv6 = true', 'prefer-ipv6 = true', 'dns-direct-system = false',
@@ -57,7 +62,7 @@ def sections(root):
     """Ordered [Rule] sections. Explicit PROXY rules always precede every domestic DIRECT group."""
     data = read_json(root / 'data/routing.json')
     seen_domains = {}
-    proxy_groups, direct_groups = [], []
+    before_ssh, proxy_groups, direct_groups = [], [], []
     for group in data['groups']:
         if group['policy'] not in {'PROXY', 'DIRECT'}:
             raise ValueError('invalid public routing policy')
@@ -67,7 +72,13 @@ def sections(root):
                 raise ValueError('duplicate public routing domain: ' + host)
             seen_domains[host] = group['policy']
         rows = [f"DOMAIN-SUFFIX,{host},{group['policy']}" for host in group['domains']]
-        (proxy_groups if group['policy'] == 'PROXY' else direct_groups).append((group['name'], rows))
+        if group.get('before_ssh'):
+            # Ahead of the manual section's DST-PORT,22,DIRECT: WRDS needs its fixed exit for SSH too (2026-11-29).
+            if group['policy'] != 'PROXY':
+                raise ValueError('only PROXY groups may precede the SSH rule')
+            before_ssh.append((group['name'], rows))
+        else:
+            (proxy_groups if group['policy'] == 'PROXY' else direct_groups).append((group['name'], rows))
     for host in data['former_direct_now_proxy']['domains']:
         domain(host)
         if host in seen_domains:
@@ -75,8 +86,9 @@ def sections(root):
     asn = [f"IP-ASN,{int(item['asn'])},DIRECT,no-resolve" for item in data['asn_direct']]
     lan = [f'IP-CIDR,{n},DIRECT' for n in ORIGINAL_LAN]
     lan += [f'IP-CIDR,{n},DIRECT,no-resolve' for n in LAN_ROUTES if n not in ORIGINAL_LAN]
-    result = [('手工直连例外（原配置开头，优先于所有代理规则）', rule_list(root / 'data/manual-direct.list', 'DIRECT')),
-              ('原配置全部显式代理规则（原样、原顺序）', rule_list(root / 'data/legacy-proxy.list', 'PROXY')),
+    result = [*before_ssh,
+              (MANUAL_TITLE, rule_list(root / 'data/manual-direct.list', 'DIRECT')),
+              (LEGACY_TITLE, rule_list(root / 'data/legacy-proxy.list', 'PROXY')),
               *proxy_groups, *direct_groups,
               ('腾讯 IP 直连', asn), ('其余 .cn 域名', ['DOMAIN-SUFFIX,cn,DIRECT']), ('局域网', lan),
               ('中国大陆 IP 直连', ['GEOIP,CN,DIRECT']), ('其余流量走代理', ['FINAL,PROXY'])]

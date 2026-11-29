@@ -51,11 +51,6 @@
       "reason": "自身规则与脚本更新"
     },
     {
-      "domain": "dmit.io",
-      "scope": "subtree",
-      "reason": "服务器管理"
-    },
-    {
       "domain": "accounts.google.com",
       "scope": "host",
       "reason": "Google 登录"
@@ -299,6 +294,126 @@
       "domain": "nflxvideo.net",
       "scope": "subtree",
       "reason": "Netflix 自己的域名（网页、接口、图片、视频、事件上报）；主人在配置模式下完全打不开 Netflix（2026-10-24），①曾拦 customerevents.netflix.com 和 logs.netflix.com，整棵放行，去广告规则不碰 Netflix"
+    },
+    {
+      "domain": "anthropic.com",
+      "scope": "subtree",
+      "reason": "必须可用的 AI 服务：整棵放行，上游列表拦过它的功能开关、统计子域名（如 statsig.anthropic.com、metrics.anthropic.com、bzr.openai.com、bzrcdn.openai.com），服务器那边 2026-11-29 检查"
+    },
+    {
+      "domain": "claude.ai",
+      "scope": "subtree",
+      "reason": "必须可用的 AI 服务：整棵放行，上游列表拦过它的功能开关、统计子域名（如 statsig.anthropic.com、metrics.anthropic.com、bzr.openai.com、bzrcdn.openai.com），服务器那边 2026-11-29 检查"
+    },
+    {
+      "domain": "claude.com",
+      "scope": "subtree",
+      "reason": "必须可用的 AI 服务：整棵放行，上游列表拦过它的功能开关、统计子域名（如 statsig.anthropic.com、metrics.anthropic.com、bzr.openai.com、bzrcdn.openai.com），服务器那边 2026-11-29 检查"
+    },
+    {
+      "domain": "openai.com",
+      "scope": "subtree",
+      "reason": "必须可用的 AI 服务：整棵放行，上游列表拦过它的功能开关、统计子域名（如 statsig.anthropic.com、metrics.anthropic.com、bzr.openai.com、bzrcdn.openai.com），服务器那边 2026-11-29 检查"
+    },
+    {
+      "domain": "chatgpt.com",
+      "scope": "subtree",
+      "reason": "必须可用的 AI 服务：整棵放行，上游列表拦过它的功能开关、统计子域名（如 statsig.anthropic.com、metrics.anthropic.com、bzr.openai.com、bzrcdn.openai.com），服务器那边 2026-11-29 检查"
+    },
+    {
+      "domain": "o33249.ingest.sentry.io",
+      "scope": "host",
+      "reason": "原配置为 ChatGPT 列出的错误上报主机（OpenAI 自己的 Sentry 项目）；只放这一台，不放行整个 sentry.io"
+    },
+    {
+      "domain": "upenn.edu",
+      "scope": "subtree",
+      "reason": "Penn 和 WRDS（需要固定出口），2026-11-29"
+    },
+    {
+      "domain": "duosecurity.com",
+      "scope": "subtree",
+      "reason": "Duo 两步验证（Penn 和 WRDS 登录用），2026-11-29"
+    },
+    {
+      "domain": "arxiv.org",
+      "scope": "subtree",
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰"
+    },
+    {
+      "domain": "jstor.org",
+      "scope": "subtree",
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰"
+    },
+    {
+      "domain": "nature.com",
+      "scope": "subtree",
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰"
+    },
+    {
+      "domain": "sciencedirect.com",
+      "scope": "subtree",
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰"
+    },
+    {
+      "domain": "springer.com",
+      "scope": "subtree",
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰"
+    },
+    {
+      "domain": "springerlink.com",
+      "scope": "subtree",
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰"
+    },
+    {
+      "domain": "ieee.org",
+      "scope": "subtree",
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰"
+    },
+    {
+      "domain": "wiley.com",
+      "scope": "subtree",
+      "reason": "学术论文与数据库，按要求走代理（2026-11-29），去广告规则整棵不碰"
+    },
+    {
+      "domain": "szlong.weixin.qq.com",
+      "scope": "host",
+      "reason": "微信长连接，上游列表拦了它（服务器那边 2026-11-29 检查）；只放这一台"
+    },
+    {
+      "domain": "jpush.cn",
+      "scope": "subtree",
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦"
+    },
+    {
+      "domain": "jpush.io",
+      "scope": "subtree",
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦"
+    },
+    {
+      "domain": "getui.com",
+      "scope": "subtree",
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦"
+    },
+    {
+      "domain": "getui.net",
+      "scope": "subtree",
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦"
+    },
+    {
+      "domain": "igexin.com",
+      "scope": "subtree",
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦"
+    },
+    {
+      "domain": "onesignal.com",
+      "scope": "subtree",
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦"
+    },
+    {
+      "domain": "pubnub.com",
+      "scope": "subtree",
+      "reason": "推送和实时消息服务：App 靠它们登记推送、收消息，上游列表整域拦截可能让通知收不到（硬性规则 5：不拦消息功能；服务器那边 2026-11-29 检查）。友盟、Branch 以统计和归因为主，照拦"
     }
   ]
 }
