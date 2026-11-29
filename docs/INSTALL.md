@@ -2,7 +2,7 @@
 
 ## 保留原有网络配置
 
-推荐两端直接使用本仓库的远程主配置 `dist/config/main.conf`，见 [配置说明](DEVICE_PROFILES.md)。它已包含旧配置开头的手工例外和全部 257 条显式 PROXY 规则，不依赖远程规则集。广告模块只写广告拒绝、路径重写、脚本和有限 MITM 主机，不定义节点、DNS、代理组、GEOIP 或 FINAL，也不把广告库例外强制设为 DIRECT。
+推荐两端直接使用本仓库的远程主配置 `dist/config/main.conf`，见 [配置说明](DEVICE_PROFILES.md)。它已包含旧配置开头的手工例外和原配置的显式 PROXY 规则（现 256 条），唯一引用的远程规则集是本仓库生成的国内域名直连表（`dist/rules/cn-direct.txt`）。广告模块只写广告拒绝、路径重写、脚本和有限 MITM 主机，不定义节点、DNS、代理组、GEOIP 或 FINAL，也不把广告库例外强制设为 DIRECT。
 
 原来主配置的 SSH 直连、国内外路由和节点选择继续由原配置负责。**模块规则通常优先于主配置**；若 SSH 使用域名且该域名误入广告库，原主配置的 DIRECT 未必能救回来，需要在 `data/allowlist.json` 添加该域名例外后重建。直接连接服务器 IP 的 SSH 不会匹配本项目的域名规则。
 

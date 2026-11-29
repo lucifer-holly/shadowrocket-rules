@@ -41,6 +41,22 @@
       "max_rules": 20000,
       "max_age_days": 180,
       "note": "Only static REJECT domains/IPs, reject-family URL rewrites and the plugin's own MITM hosts are imported. Scripts, jq, body rewrites, redirects and arguments are ignored."
+    },
+    {
+      "id": "dnsmasq-china-list",
+      "repository": "felixonmars/dnsmasq-china-list",
+      "ref": "master",
+      "path": "accelerated-domains.china.conf",
+      "format": "dnsmasq-server",
+      "role": "cn-direct",
+      "snapshot": "vendor/dnsmasq-china-list.conf",
+      "license_path": "LICENSE",
+      "license_file": "licenses/dnsmasq-china-list-WTFPL.txt",
+      "spdx": "WTFPL",
+      "min_rules": 80000,
+      "max_rules": 200000,
+      "undated": true,
+      "note": "Mainland domains for the main configuration's DIRECT domain set (dist/rules/cn-direct.txt); only the names of the server=/name/address lines are read, never the DNS address. The file carries no generation timestamp, so there is no age check; the licence hash, rule bounds and churn limit apply as for the other sources."
     }
   ]
 }

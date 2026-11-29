@@ -1,7 +1,7 @@
 """Build the shared, self-contained main configuration from public routing data."""
 import ipaddress
 import fnmatch
-from common import domain, read_json, within
+from common import CN_DIRECT, ROOT, domain, domain_set, read_json, repo_base, suffixes, within
 
 LAN_ROUTES = ('127.0.0.0/8', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '169.254.0.0/16', '::1/128', 'fc00::/7', 'fe80::/10')
 # The original configuration's LAN rules, kept verbatim (they resolve domains that point at LAN hosts).
@@ -90,6 +90,9 @@ def sections(root):
               (MANUAL_TITLE, rule_list(root / 'data/manual-direct.list', 'DIRECT')),
               (LEGACY_TITLE, rule_list(root / 'data/legacy-proxy.list', 'PROXY')),
               *proxy_groups, *direct_groups,
+              # GEOIP,CN cannot be relied on for domain requests (a mainland name went to the proxy on the owner's Mac,
+              # 2026-11-29). This repository's set (tools/build.py) names mainland sites; it follows every PROXY rule.
+              ('国内常见域名直连（本仓库生成的域名表，排在全部代理规则之后）', [f'DOMAIN-SET,{repo_base(root)}/{CN_DIRECT},DIRECT']),
               ('腾讯 IP 直连', asn), ('其余 .cn 域名', ['DOMAIN-SUFFIX,cn,DIRECT']), ('局域网', lan),
               ('中国大陆 IP 直连', ['GEOIP,CN,DIRECT']), ('其余流量走代理', ['FINAL,PROXY'])]
     # Drop exact repeats so an explicit legacy rule and a curated group never emit the same line twice.
@@ -115,10 +118,26 @@ def profile(root, base):
     return '\n'.join(rows)
 
 
-def route_for_test(text, host, port=443, destination_ip=None, country=None, user_agent='', asn=None):
-    """Small static policy evaluator, not a Shadowrocket or DNS emulator."""
+def route_for_test(text, host, port=443, destination_ip=None, country=None, user_agent='', asn=None, root=ROOT):
+    """Small static policy evaluator, not a Shadowrocket or DNS emulator.
+
+    GEOIP matches only a request whose host is an IP address. On the owner's Mac (2026-11-29) a domain request did not
+    match GEOIP,CN,DIRECT although the name resolved to a mainland address, while 2026-10-22 logs show other names that
+    did; GEOIP for names depends on a local lookup, so routing must not rely on it and domain hosts never match it here.
+    DOMAIN-SET reads the local file of this repository that the URL names."""
     section = None
     address = ipaddress.ip_address(destination_ip) if destination_ip else None
+    try:
+        literal = ipaddress.ip_address(host)
+    except ValueError:
+        literal = None
+    def domain_set_matches(url):
+        base = repo_base(root) + '/'
+        rel = url[len(base):] if url.startswith(base) else ''
+        if not rel.startswith('dist/rules/') or '..' in rel.split('/'):
+            raise ValueError('static tests only read this repository\'s own domain sets: ' + url)
+        exact, covering = domain_set(root / rel)
+        return host in exact or any(s in covering for s in suffixes(host))
     def matches(parts):
         kind, value = parts[:2]
         if kind == 'DST-PORT':
@@ -137,7 +156,9 @@ def route_for_test(text, host, port=443, destination_ip=None, country=None, user
         if kind == 'IP-ASN':
             return asn == int(value)
         if kind == 'GEOIP':
-            return country == value
+            return literal is not None and country == value
+        if kind == 'DOMAIN-SET':
+            return literal is None and domain_set_matches(value)
         raise ValueError('unsupported static test rule: ' + kind)
     for line in text.splitlines():
         line = line.strip()

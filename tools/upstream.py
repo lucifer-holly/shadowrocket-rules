@@ -61,42 +61,74 @@ def source_date(body):
 def validate_candidate(source, old, body, license_body, policy, now):
     if sha256(license_body) != old['license_sha256']:
         raise ValueError('LICENSE CHANGED: manual redistribution review required')
-    stamp = source_date(body)
-    age = (now-stamp).total_seconds()/86400
-    if age > source.get('max_age_days', policy['max_source_age_days']) or age < -2:
-        raise ValueError('source timestamp stale or implausibly in the future')
+    # A list that carries no generation timestamp (dnsmasq-china-list) has no age check; every other check applies.
+    stamp = None if source.get('undated') else source_date(body)
+    if stamp is not None:
+        age = (now-stamp).total_seconds()/86400
+        if age > source.get('max_age_days', policy['max_source_age_days']) or age < -2:
+            raise ValueError('source timestamp stale or implausibly in the future')
     rules = parse_rules(body,source['format'])
     if not source['min_rules'] <= len(rules) <= source['max_rules']:
         raise ValueError('unexpected rule count')
     return rules, stamp
 
 
-def update(root=ROOT, check=False, fetcher=fetch, now=None, accept=None):
+def raw_url(source, path):
+    return f"https://raw.githubusercontent.com/{source['repository']}/{source['ref']}/{path}"
+
+
+def first_import(root, source):
+    """Lock entry for a source just added to sources/upstreams.json, before any snapshot of it was accepted.
+
+    The licence must match the copy a person reviewed into licenses/. With an empty baseline every rule counts as added,
+    so the churn limit holds the source until that person accepts one exact file with --accept-churn."""
+    return {'license_sha256': sha256((root/source['license_file']).read_bytes()), 'url': raw_url(source, source['path']),
+            'note': 'Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.'}
+
+
+def blocked_line(b):
+    change = (f"首次导入 {b['rules']} 条，还没有接受过的快照" if b.get('initial_import') else
+              f"变化 {b['change_ratio']:.1%}（新增 {b['added']}，删除 {b['removed']}，原有 {b['previous_rules']} 条）")
+    stamp = f"上游生成于 {b['source_timestamp']}" if b['source_timestamp'] else '上游文件不带生成时间'
+    return f"- {b['source']}：{change}，{stamp}，SHA-256 `{b['sha256']}`"
+
+
+def update(root=ROOT, check=False, fetcher=fetch, now=None, accept=None, only=None):
     """accept maps a source id to the SHA-256 of a candidate a person has reviewed: that exact file may exceed the churn
-    limit, and no other check is waived. The scheduled workflow never passes it."""
+    limit, and no other check is waived. only limits the run to these source ids and skips the watched scripts, so the
+    other snapshots stay as they are. The scheduled workflow passes neither."""
     now = now or dt.datetime.now(dt.timezone.utc)
     policy = load_policy(root)
     sources = read_json(root/'sources/upstreams.json')['sources']
     lock = read_json(root/'sources/upstreams.lock.json')
     accept = dict(accept or {})
+    ids = {s['id'] for s in sources}
     for sid, digest in accept.items():
-        if sid not in {s['id'] for s in sources} or not re.fullmatch(r'[0-9a-f]{64}', digest):
+        if sid not in ids or not re.fullmatch(r'[0-9a-f]{64}', digest):
             raise ValueError('--accept-churn needs SOURCE:SHA256, a configured source and the full hash of the reviewed candidate')
+    if only is not None:
+        only = set(only)
+        if not only or not only <= ids or not set(accept) <= only:
+            raise ValueError('--source needs configured source ids, including every source named by --accept-churn')
+        sources = [s for s in sources if s['id'] in only]
     proposals, errors, rows, changes, blocked = {}, [], [], [], []
     jobs = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         for source in sources:
-            base = f"https://raw.githubusercontent.com/{source['repository']}/{source['ref']}/"
-            jobs[source['id']] = (pool.submit(fetcher,base+source['path']), pool.submit(fetcher,base+source['license_path']))
+            jobs[source['id']] = (pool.submit(fetcher,raw_url(source,source['path'])), pool.submit(fetcher,raw_url(source,source['license_path'])))
         for source in sources:
-            sid=source['id']; old=lock['sources'][sid]
+            sid=source['id']
             try:
+                old=lock['sources'].get(sid) or first_import(root,source)
+                initial='sha256' not in old
                 body, lic = (j.result() for j in jobs[sid])
                 rules, stamp = validate_candidate(source,old,body,lic,policy,now)
-                previous=(root/source['snapshot']).read_bytes()
-                if sha256(previous)!=old['sha256']:
-                    raise ValueError('local baseline hash mismatch')
-                old_rules=parse_rules(previous,source['format'])
+                old_rules=set()
+                if not initial:
+                    previous=(root/source['snapshot']).read_bytes()
+                    if sha256(previous)!=old['sha256']:
+                        raise ValueError('local baseline hash mismatch')
+                    old_rules=parse_rules(previous,source['format'])
                 added,removed=rules-old_rules,old_rules-rules
                 # Measured against the last accepted snapshot, not the previous upstream release.
                 ratio=(len(added)+len(removed))/max(len(old_rules),1)
@@ -106,29 +138,34 @@ def update(root=ROOT, check=False, fetcher=fetch, now=None, accept=None):
                     # Upstream published again after the review: accept nothing that was not looked at.
                     raise ValueError(f'reviewed candidate {reviewed[:12]} is not the downloaded file {digest[:12]}; review the new one')
                 if ratio>policy['max_source_change_ratio'] and reviewed is None:
-                    raise ChurnBlocked({'source':sid,'sha256':digest,'source_timestamp':stamp.isoformat(),'previous_rules':len(old_rules),
-                                        'rules':len(rules),'added':len(added),'removed':len(removed),'change_ratio':round(ratio,4)},
+                    raise ChurnBlocked({'source':sid,'sha256':digest,'source_timestamp':stamp and stamp.isoformat(),'previous_rules':len(old_rules),
+                                        'rules':len(rules),'added':len(added),'removed':len(removed),'change_ratio':round(ratio,4),
+                                        **({'initial_import':True} if initial else {})},
                                        policy['max_source_change_ratio'])
-                different=digest!=old['sha256']
-                state=('人工审核后接受' if reviewed else '变更候选') if different else '一致'
+                different=digest!=old.get('sha256')
+                state=('首次导入，人工审核后接受' if initial else '人工审核后接受' if reviewed else '变更候选') if different else '一致'
                 rows.append(f'| {sid} | {state} | {len(rules)} | {len(added)} / {len(removed)} |')
                 if different:
                     proposals[source['snapshot']]=body
-                    entry=dict(old);entry.update(sha256=digest,bytes=len(body),observed_at=now.isoformat(timespec='seconds'),source_timestamp=stamp.isoformat())
+                    entry=dict(old);entry.update(sha256=digest,bytes=len(body),observed_at=now.isoformat(timespec='seconds'))
+                    if stamp:entry['source_timestamp']=stamp.isoformat()
                     lock['sources'][sid]=entry
-                    changes.append({'source':sid,'change_ratio':round(ratio,4),**({'accepted_after_review':True} if reviewed else {}),
-                                'added':[','.join(x) for x in sorted(added)],'removed':[','.join(x) for x in sorted(removed)]})
+                    # A first import lists no rules: the snapshot committed with it is the complete list.
+                    detail=({'initial_import':True,'rules':len(rules)} if initial else
+                            {'change_ratio':round(ratio,4),'added':[','.join(x) for x in sorted(added)],'removed':[','.join(x) for x in sorted(removed)]})
+                    changes.append({'source':sid,**({'accepted_after_review':True} if reviewed else {}),**detail})
             except ChurnBlocked as exc:
                 blocked.append(exc.info)
                 errors.append(f'{sid}: {type(exc).__name__}: {str(exc)[:180]}')
-                rows.append(f"| {sid} | 变化过大，保留旧版（待人工审核） | {exc.info['rules']} | {exc.info['added']} / {exc.info['removed']} |")
+                state='首次导入，待人工审核' if exc.info.get('initial_import') else '变化过大，保留旧版（待人工审核）'
+                rows.append(f"| {sid} | {state} | {exc.info['rules']} | {exc.info['added']} / {exc.info['removed']} |")
             except Exception as exc:
                 # Do not write remote body/tracebacks/URLs into logs.
                 errors.append(f'{sid}: {type(exc).__name__}: {str(exc)[:180]}')
                 rows.append(f'| {sid} | 获取/检查失败，保留旧版 | — | — |')
     # Watched files (e.g. pinned third-party scripts) are compared as inert bytes, never parsed or run.
     reviews=[]
-    for watch in read_json(root/'sources/watch.json')['sources']:
+    for watch in read_json(root/'sources/watch.json')['sources'] if only is None else []:
         try:
             data=fetcher(watch['url'])
             changed=sha256(data)!=watch['sha256']
@@ -141,8 +178,7 @@ def update(root=ROOT, check=False, fetcher=fetch, now=None, accept=None):
         '| 来源 | 状态 | 规则数 | 新增 / 删除 |','|---|---|---:|---:|',*rows,'',
         *(['以下来源被安全检查拦截，继续使用旧快照：',*['- '+e for e in errors]] if errors else ['所有数据源预检通过。']),
         *(['','变化超过阈值的候选（人工审核后只能接受这一份，方法见 docs/MAINTENANCE.md「增删超过 20%」）：',
-           *[f"- {b['source']}：变化 {b['change_ratio']:.1%}（新增 {b['added']}，删除 {b['removed']}，原有 {b['previous_rules']} 条），"
-             f"上游生成于 {b['source_timestamp']}，SHA-256 `{b['sha256']}`" for b in blocked]] if blocked else []),
+           *[blocked_line(b) for b in blocked]] if blocked else []),
         '', '详细增删见同目录 update.json；提交记录的文件差异显示完整快照变化。',''])
     # Reports always go to ignored cache; a failed source never replaces its snapshot.
     cache=root/'.cache';cache.mkdir(exist_ok=True)
@@ -175,17 +211,22 @@ class ChurnBlocked(ValueError):
     """The candidate passed every other check but differs too much from the accepted snapshot; a person reviews it first."""
     def __init__(self, info, limit):
         self.info = info
-        super().__init__(f"rule churn {info['change_ratio']:.1%} (+{info['added']}/-{info['removed']} against "
-                         f"{info['previous_rules']} accepted rules) exceeds {limit:.0%}; manual review required")
+        if info.get('initial_import'):
+            super().__init__(f"first import of {info['rules']} rules: no accepted snapshot yet; manual review required")
+        else:
+            super().__init__(f"rule churn {info['change_ratio']:.1%} (+{info['added']}/-{info['removed']} against "
+                             f"{info['previous_rules']} accepted rules) exceeds {limit:.0%}; manual review required")
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true')
     p.add_argument('--accept-churn',action='append',default=[],metavar='SOURCE:SHA256',
                    help='after a person has reviewed exactly this candidate, let it exceed the churn limit; every other check still applies')
+    p.add_argument('--source',action='append',metavar='SOURCE',
+                   help='check or update only this source (repeatable); the other snapshots and the watched scripts are left alone')
     a=p.parse_args()
     try:
-        changed=update(check=a.check,accept=dict(x.partition(':')[::2] for x in a.accept_churn))
+        changed=update(check=a.check,accept=dict(x.partition(':')[::2] for x in a.accept_churn),only=a.source)
         print('Upstream data changed; '+('check only.' if a.check else 'snapshots updated.')) if changed else print('No upstream data change.')
     except PartialFailure as exc:
         # Exit 3: publish what passed, then alert about the blocked sources.

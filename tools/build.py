@@ -7,8 +7,9 @@ import argparse
 import datetime as dt
 import re
 from pathlib import Path
-from common import ROOT, read_json, json_text, sha256, load_inputs, load_policy, optimize, repo_base, domain
-from profiles import profile
+from common import (ROOT, CN_DIRECT, read_json, json_text, sha256, load_inputs, load_policy, optimize, repo_base, domain,
+                    dnsmasq_domains, suffixes)
+from profiles import profile, sections
 from plugin_import import parse_plugin, select
 
 
@@ -109,6 +110,62 @@ def imported_app_ads(root, policy, today=None):
             'rewrites': list(merged['rewrites'].items()), 'mitm': sorted(merged['mitm'] | set(observed)),
             'observed': sorted(observed), 'observe_until': max(observed.values()).isoformat() if observed else None,
             'observe_expired': expired, 'report': merged['report']}
+
+
+def filter_cn_direct(names, explicit, keywords, moved):
+    """Entries of the mainland DIRECT domain set, and how many names each filter dropped.
+
+    explicit: the domains of the profile's DOMAIN/DOMAIN-SUFFIX rules, either policy. Those rules come first, so a name
+    equal to or inside one is decided already; keywords likewise decide every name under an entry that contains one.
+    moved: domains taken from DIRECT to the proxy without a rule of their own (routing.json former_direct_now_proxy):
+    neither they, nor names inside them, nor a parent covering them may go DIRECT. Names under .cn are left to the
+    profile's own DOMAIN-SUFFIX,cn rule, and an entry inside another entry adds nothing."""
+    covering_moved = {s for m in moved for s in suffixes(m)}
+    decided = set(explicit) | set(moved)
+    counts, kept = {'under_cn': 0, 'explicit': 0, 'keyword': 0}, set()
+    for name in names:
+        if name.endswith('.cn'):
+            counts['under_cn'] += 1
+        elif name in covering_moved or any(s in decided for s in suffixes(name)):
+            counts['explicit'] += 1
+        elif any(k in name for k in keywords):
+            counts['keyword'] += 1
+        else:
+            kept.add(name)
+    entries = sorted(n for n in kept if not any(s in kept for s in suffixes(n)[1:]))
+    counts['covered_by_parent'] = len(kept) - len(entries)
+    return entries, counts
+
+
+def cn_direct(root=ROOT):
+    """The DOMAIN-SET the main configuration routes DIRECT, built from the hashed dnsmasq-china-list snapshot.
+
+    On the device GEOIP,CN did not catch domain requests (2026-11-29): a mainland site without a rule of its own went to
+    the proxy. This set catches those sites by name, behind every explicit rule of the profile."""
+    source = next((s for s in read_json(root/'sources/upstreams.json')['sources'] if s.get('role') == 'cn-direct'), None)
+    if source is None:
+        raise ValueError('mainland domain source missing')
+    entry = read_json(root/'sources/upstreams.lock.json')['sources'][source['id']]
+    body = (root/source['snapshot']).read_bytes()
+    if sha256(body) != entry['sha256'] or sha256((root/source['license_file']).read_bytes()) != entry['license_sha256']:
+        raise ValueError(source['id']+': snapshot/license does not match lock')
+    names, rejected = dnsmasq_domains(body)
+    if not source['min_rules'] <= len(names) <= source['max_rules']:
+        raise ValueError(source['id']+': unreasonable rule count')
+    explicit, keywords = set(), set()
+    for _, rules in sections(root):
+        for rule in rules:
+            kind, value = rule.split(',')[:2]
+            if kind in {'DOMAIN', 'DOMAIN-SUFFIX'}:
+                explicit.add(value)
+            elif kind == 'DOMAIN-KEYWORD':
+                keywords.add(value)
+    moved = read_json(root/'data/routing.json')['former_direct_now_proxy']['domains']
+    entries, counts = filter_cn_direct(names, explicit, keywords, moved)
+    header = ['# Mainland China domains: felixonmars/dnsmasq-china-list accelerated-domains.china.conf (WTFPL), modified by this project.',
+              '# DOMAIN-SET routed DIRECT by dist/config/main.conf. See THIRD_PARTY_NOTICES.md and licenses/.']
+    report = {'source_names': len(names)+len(rejected), 'invalid': len(rejected), **counts, 'entries': len(entries)}
+    return '\n'.join(header+['.'+n for n in entries])+'\n', report
 
 
 def blocking_inputs(root=ROOT, subset=None, policy=None, imported=None):
@@ -225,6 +282,7 @@ def outputs(root=ROOT):
     weibo = read_json(root/'data/weibo.json')
     out['dist/config/adblock.fragment.conf'] = '# 仅供合并进原 [Rule]；不是完整主配置。\n[Rule]\n'+f'RULE-SET,{base}/dist/rules/base.list,REJECT\n'
     out['dist/config/main.conf'] = profile(root, base)
+    out[CN_DIRECT], cn_report = cn_direct(root)
     out['dist/config/adblock-example.conf'] = '\n'.join([
         '# 示例配置；优先用模块保留原 default.conf。', '# 不含节点；PROXY 使用 Shadowrocket 选择的节点；SSH 规则需自行添加。',
         '[General]', 'bypass-system = true', '', '[Rule]',
@@ -236,7 +294,7 @@ def outputs(root=ROOT):
               'app_modules':len(apps),'url_rewrites':sum(len(x['rules']) for x in apps.values()),
               'imported_app_ads':imported['report'],'observed_mitm_hosts':imported['observed'],
               'observe_until':imported['observe_until'],'expired_observe_hosts':imported['observe_expired'],
-              'response_routes':len(routes),
+              'response_routes':len(routes),'cn_direct':cn_report,
               'weibo_script_paths':sum(len(g['paths']) for g in weibo['scripts']),'weibo_rewrites':len(weibo['rewrites']),
               'device_verified':False,
               'exceptions': [{'rule':','.join(k),'reason':v} for k,v in sorted(removed.items())]}
@@ -260,7 +318,8 @@ def outputs(root=ROOT):
         '', '| 内容 | Raw 地址 |', '|---|---|',
         *[f'| {name} | {base}/{rel} |' for name,rel in subscription_rows], '',
         '脚本只引用本仓库按内容哈希命名的文件；更新需要先审阅合并，再在手机更新模块/配置。',
-        '模块内嵌域名表；不依赖手机另行拉取上游规则。规则集方式仅访问本仓库。', ''])
+        '模块内嵌域名表；不依赖手机另行拉取上游规则。规则集方式仅访问本仓库。',
+        f'主配置会自动下载本仓库的国内域名直连表 `{CN_DIRECT}`，不用单独导入。', ''])
     out['reports/build.json'] = json_text(report)
     # Keep old content-addressed scripts: previously downloaded modules must not lose their dependencies.
     artifacts = {k:sha256(v.encode()) for k,v in out.items() if k.startswith('dist/')}

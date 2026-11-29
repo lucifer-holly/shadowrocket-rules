@@ -30,6 +30,14 @@
 - Bilibili JSON field/route observations were checked against the same public plugin. The response-cleaner implementation is original, small and narrower in scope; it does not copy the plugin's broader content filtering or account features.
 - The WeChat article-ad route (`mp.weixin.qq.com/mp/getappmsgad`) and its `advertisement` field names come from the same plugin, which renames those fields with a body-replace rule that is not imported. The retired WeChat module deleted the fields with its own code (`dist/scripts/wechat.<SHA-256>.js`, kept as an archive); the plugin's `cps_product_info` reject rule is imported into app-ads as before.
 
+## dnsmasq-china-list — accelerated domains
+
+- Author / copyright: Copyright © 2013 Felix Yan <felixonmars@archlinux.org>; felixonmars/dnsmasq-china-list contributors.
+- Source: https://github.com/felixonmars/dnsmasq-china-list
+- Snapshot: `vendor/dnsmasq-china-list.conf`, source path `accelerated-domains.china.conf` on `master`, tracked automatically like the other data sources (hashes in `sources/upstreams.lock.json`).
+- License: WTFPL, Version 2, as stated in the upstream README and LICENSE; complete original notice: `licenses/dnsmasq-china-list-WTFPL.txt`.
+- Modifications: `tools/build.py` reads only the domain names of the `server=/name/address` lines (the DNS address is not used), drops whole top-level domains and other invalid names, names under `.cn`, names an explicit domain rule of the main configuration already routes (and domains moved from DIRECT to the proxy), names an explicit `DOMAIN-KEYWORD` rule already catches, and subdomains of other entries; the rest is published, sorted, as the DOMAIN-SET `dist/rules/cn-direct.txt`, which `dist/config/main.conf` routes DIRECT.
+
 ## Maasea/sgmodule — YouTube response script (pinned copy)
 
 - Author: Maasea and contributors.

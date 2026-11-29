@@ -115,7 +115,10 @@ class SharedProfileTests(unittest.TestCase):
             with self.subTest(host=host):
                 self.assertEqual(self.route(host, country='US'), 'DIRECT')
         self.assertEqual(self.route('203.0.113.5', destination_ip='203.0.113.5', asn=132203), 'DIRECT')
-        self.assertEqual(self.route('unlisted.example', country='CN'), 'DIRECT')
+        # GEOIP decides requests made to an address. A name no rule lists goes to the proxy even when it resolves to a
+        # mainland address (device, 2026-11-29); mainland names are listed in the domain set (test_cn_direct.py).
+        self.assertEqual(self.route('198.51.100.7', destination_ip='198.51.100.7', country='CN'), 'DIRECT')
+        self.assertEqual(self.route('198.51.100.7', destination_ip='198.51.100.7', country='US'), 'PROXY')
         self.assertEqual(self.route('unlisted.example', country='US'), 'PROXY')
         for address in ['192.168.1.2', '10.1.2.3', 'fd00::123', 'fe80::1']:
             self.assertEqual(self.route('internal.example', destination_ip=address), 'DIRECT')

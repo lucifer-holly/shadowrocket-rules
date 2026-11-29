@@ -54,17 +54,19 @@
 
 | 顺序 | 内容 | 策略 |
 |---|---|---|
+| 0 | Penn/WRDS、Duo 和 GitHub（排在 22 端口直连之前，它们的 SSH 也走代理；2026-11-29） | PROXY |
 | 1 | 旧配置开头的手工例外：`edu.cn`、腾讯会议、小红书、`yeah.net`、`flagos.io`、VS Code 两个更新地址、`198.18.3.254`、标准 SSH 端口 22 | DIRECT |
-| 2 | 旧配置**全部 257 条显式 PROXY 规则**，原样、原顺序 | PROXY |
-| 3 | AI（ChatGPT、Claude、Perplexity、Grok 等）、Google/YouTube、WRDS、GitHub/Docker/Hugging Face、PayPal、Microsoft 在线账户与 Office/Outlook、Apple News | PROXY |
+| 2 | 旧配置的**显式 PROXY 规则**，原样、原顺序（原 257 条；太宽的 `DOMAIN-KEYWORD,aka` 2026-11-29 改成第 3 步里 Akamai 的域名，现 256 条） | PROXY |
+| 3 | AI（ChatGPT、Claude、Perplexity、Grok、Cursor、GitHub Copilot 等）、Google/YouTube、学术站、Netflix、Akamai、GitHub/Docker/Hugging Face、PayPal、Microsoft 在线账户与 Office/Outlook、Apple News | PROXY |
 | 4 | Apple：App Store、iCloud、系统更新；Microsoft：Windows/Office 下载、系统更新、VS Code 扩展 | DIRECT |
-| 5 | 国内常用 App、银行与支付（微信、QQ、支付宝、淘宝、京东、哔哩哔哩、小红书、美团、知乎、微博、抖音等）以及腾讯 IP 段 | DIRECT |
+| 5 | 国内常用 App、银行与支付（微信、QQ、支付宝、淘宝、京东、哔哩哔哩、小红书、美团、知乎、微博、抖音等） | DIRECT |
+| 5½ | 国内域名直连表：本仓库从 dnsmasq-china-list 生成的约 11 万个国内域名（`DOMAIN-SET`，2026-11-29 起；GEOIP 对域名请求靠不住，见 [MAINTENANCE](MAINTENANCE.md#国内域名直连表cn-direct)），以及腾讯 IP 段 | DIRECT |
 | 6 | 其余 `.cn` 域名、局域网、解析到中国大陆的 IP | DIRECT |
 | 7 | 其余流量 | PROXY |
 
 要点：
 
-- **第 2、3 步排在国内直连之前**，所以旧配置要求代理的站点即使解析到国内 IP，也继续走代理。
+- **第 0、2、3 步排在国内直连之前**，所以要求代理的站点即使解析到国内 IP，也继续走代理；国内域名直连表也不会收这些域名（构建时剔除，`tools/validate.py` 检查）。
 - `PROXY` 就是首页选中的节点。
 - 旧配置里的海外学术站点、Steam、PT 站等 DIRECT 项不再整体继承：解析到海外 IP 时走代理，完整名单见 `data/routing.json` 的 `former_direct_now_proxy`。
 - 私人服务器 IP 和私人域名不写进公开仓库。位于中国大陆的服务器（包括非 22 端口的 SSH）会被第 6 步的中国大陆 IP 直连覆盖。确实需要额外私人例外时，把规则加进手机的本地证书模块的 `[Rule]` 段；Mac 上同样新建一个本地模块。

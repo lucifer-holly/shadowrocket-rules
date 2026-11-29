@@ -1,6 +1,15 @@
 {
   "app_modules": 15,
   "base_rules": 151209,
+  "cn_direct": {
+    "covered_by_parent": 6,
+    "entries": 109241,
+    "explicit": 238,
+    "invalid": 6,
+    "keyword": 15,
+    "source_names": 109506,
+    "under_cn": 0
+  },
   "covered_by_parent": 13923,
   "device_verified": false,
   "exceptions": [

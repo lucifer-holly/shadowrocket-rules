@@ -5,7 +5,7 @@ import ipaddress
 import os
 import re
 from urllib.parse import urlsplit
-from common import ROOT,read_json,sha256,repo_base,load_inputs,load_policy,optimize,is_blocked,domain,within
+from common import ROOT,CN_DIRECT,read_json,sha256,repo_base,load_inputs,load_policy,optimize,is_blocked,domain,within,suffixes,domain_set
 from build import run, imported_app_ads, blocking_inputs, weibo_routes, weibo_splash, YOUTUBE_ROUTE
 from profiles import LEGACY_TITLE, sections as routing_sections
 
@@ -17,11 +17,33 @@ def check_script(text):
         raise ValueError('script contains an unapproved execution/network/storage API')
 
 
+def check_cn_set(active, line, root=ROOT):
+    """The mainland domain set comes once, after every PROXY rule but FINAL, and sends nothing the profile proxies by name
+    (DOMAIN, DOMAIN-SUFFIX, DOMAIN-KEYWORD) or the owner moved from DIRECT to the proxy (former_direct_now_proxy) DIRECT."""
+    after = [row for row in active[active.index(line)+1:] if row != 'FINAL,PROXY']
+    if active.count(line) > 1 or any('PROXY' in (f.strip() for f in row.split(',')[1:]) for row in after):
+        raise ValueError('the mainland domain set must come once, after every PROXY rule')
+    proxied, keywords = set(), []
+    for fields in (row.split(',') for row in active):
+        if len(fields) > 2 and fields[2] == 'PROXY':
+            if fields[0] in {'DOMAIN', 'DOMAIN-SUFFIX'}:proxied.add(fields[1])
+            elif fields[0] == 'DOMAIN-KEYWORD':keywords.append(fields[1])
+    moved = set(read_json(root/'data/routing.json')['former_direct_now_proxy']['domains'])
+    covering_moved = {s for m in moved for s in suffixes(m)}
+    exact, covering = domain_set(root/CN_DIRECT)
+    for name in exact | covering:
+        if (any(s in proxied or s in moved for s in suffixes(name)) or any(k in name for k in keywords)
+                or name in covering and name in covering_moved):
+            raise ValueError('mainland domain set would send a proxied domain DIRECT: '+name)
+
+
 def check_public_profile(text, base, root=ROOT):
     allowed_sections = {'General', 'Rule', 'Host', 'URL Rewrite'}
     section = None
     active = []
     update_url = f'update-url = {base}/dist/config/main.conf'
+    # The only remote set allowed: this repository's own mainland domain set, DIRECT, behind every PROXY rule.
+    cn_set = f'DOMAIN-SET,{base}/{CN_DIRECT},DIRECT'
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith('#'):
@@ -45,10 +67,12 @@ def check_public_profile(text, base, root=ROOT):
         fields = line.split(',')
         if fields[0] in {'IP-CIDR', 'IP-CIDR6'} and fields[2] == 'DIRECT' and ipaddress.ip_network(fields[1], strict=False).is_global:
             raise ValueError('public profile contains a routable DIRECT address; keep private servers out of the repository')
-        if fields[0] in {'RULE-SET', 'DOMAIN-SET', 'SCRIPT'} or any(f.strip().startswith('REJECT') for f in fields[2:]):
+        if (fields[0] in {'RULE-SET', 'DOMAIN-SET', 'SCRIPT'} and line != cn_set) or any(f.strip().startswith('REJECT') for f in fields[2:]):
             raise ValueError('shared routing profile must be self-contained and must not block or run scripts')
     if not active or active[-1] != 'FINAL,PROXY' or 'DST-PORT,22,DIRECT' not in active or 'GEOIP,CN,DIRECT' not in active:
         raise ValueError('missing fallback, mainland IP or standard SSH direct rule')
+    if cn_set in active:
+        check_cn_set(active, cn_set, root)
     if update_url not in text.splitlines():
         raise ValueError('missing persistent configuration update URL')
     parts = routing_sections(root)
@@ -155,7 +179,8 @@ def validate(root=ROOT):
     policy=load_policy(root)
     sources=read_json(root/'sources/upstreams.json')['sources']
     for s in sources:
-        if s['spdx'] not in {'MIT','GPL-3.0'}:raise ValueError('unapproved source license')
+        if s['spdx'] not in {'MIT','GPL-3.0','WTFPL'}:raise ValueError('unapproved source license')
+        if s.get('role','domains') not in {'domains','app-ads','cn-direct'}:raise ValueError('unknown source role: '+s['id'])
         for key in ['snapshot','license_file']:
             p=root/s[key]
             if root.resolve() not in p.resolve().parents:raise ValueError('source path traversal')

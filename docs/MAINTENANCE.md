@@ -4,7 +4,7 @@
 
 | 路径 | 用途 |
 |---|---|
-| `sources/upstreams.json` | 三个自动跟踪的数据源（anti-AD、HaGeZi Light、fmz200 插件）的格式、路径、体积/时效边界和许可 |
+| `sources/upstreams.json` | 四个自动跟踪的数据源（anti-AD、HaGeZi Light、fmz200 插件、dnsmasq-china-list）的格式、路径、体积/时效边界和许可 |
 | `sources/upstreams.lock.json` | 原始数据和 LICENSE 的 SHA-256；首次快照未解析 Git commit ID，不伪造提交锁 |
 | `vendor/`、`licenses/` | 可离线重建的原始快照和许可；`fmz-blockads.plugin` 是整份插件快照，构建时只解析静态部分 |
 | `tools/plugin_import.py` | 从 fmz 插件快照提取静态 REJECT 域名/IP（构建时并入去广告①，与其他域名库一起去重）与 `reject` 系列重写（进 app-ads），按需收窄解密主机；从不导入脚本 |
@@ -39,7 +39,7 @@ make test
 
 规则例外优先于拒绝：如父后缀会命中需要保留的登录主机，会移除整个父拒绝项。这样牺牲该父项的覆盖范围，保留更精确的广告子域规则。`never_block_suffixes` 是显式共享根保护表，**不是完整 Public Suffix List（公共后缀列表）**。扩大来源或支持全新域后缀时需要补充保护和审查，不能仅靠语法检查保证无误杀。
 
-检查能发现语法错误、重复、样例上的重写/脚本相互覆盖、被域名规则提前拒绝的目标 API、产物漂移、缺失脚本依赖及常见密钥；主配置还检查 257 条代理规则是否完整且排在国内直连之前、是否误写入可路由的私人 DIRECT 地址、是否依赖远程规则集；广告模块检查重写是否命中 `critical_url_probes` 里的登录/支付/内容网址，解密主机是否落在 `never_mitm_suffixes`（`mitm_exceptions` 里审核过的单个主机除外）。它不能证明所有正则互不相交，不能替代业务实测，也不是通用恶意 JS 检测器。
+检查能发现语法错误、重复、样例上的重写/脚本相互覆盖、被域名规则提前拒绝的目标 API、产物漂移、缺失脚本依赖及常见密钥；主配置还检查原配置的代理规则（现 256 条）是否完整且排在国内直连之前、是否误写入可路由的私人 DIRECT 地址、是否引用了本仓库国内直连表以外的远程规则集；广告模块检查重写是否命中 `critical_url_probes` 里的登录/支付/内容网址，解密主机是否落在 `never_mitm_suffixes`（`mitm_exceptions` 里审核过的单个主机除外）。它不能证明所有正则互不相交，不能替代业务实测，也不是通用恶意 JS 检测器。
 
 ## GitHub Actions 设置
 
@@ -54,7 +54,7 @@ make test
 
 每天北京时间约 12:17（GitHub 可能延迟）运行 `Upstream auto update`：
 
-1. 先校验当前 main；再下载三个来源的纯文本数据和 LICENSE，逐个检查格式、体积、时间、数量、许可哈希和增删幅度（和上次接受的快照相比不超过 20%）。
+1. 先校验当前 main；再下载四个来源的纯文本数据和 LICENSE，逐个检查格式、体积、时间、数量、许可哈希和增删幅度（和上次接受的快照相比不超过 20%）。
 2. 通过检查的来源更新快照；**未通过的来源继续用旧快照**，不影响其他来源。
 3. 重建全部产物，跑完整校验和测试，全部通过后以仓库主人的身份（GitHub 隐私邮箱，贡献者列表里不会出现机器人）直接提交并推送到 main。推送时 main 若被别人改过，就从最新 main 重新跑，最多三次，不覆盖他人的提交。
 4. 有来源被拦截或任何检查失败时，运行会标红，并在仓库开出（或追加到）标题为「上游自动更新需要关注」的 Issue，附带报告；之后某次运行全部正常，会自动关闭这个 Issue。
@@ -75,6 +75,17 @@ make test
 - **长期失联**：继续使用已托管的快照，不把广告域名的 NXDOMAIN 当成删除理由；需要换源时核对许可与格式，建立快照与哈希后一起提交。
 
 每次自动提交都写入 `reports/update.md` 和 `reports/update.json`（增删明细），需要追查时看提交历史即可。极端情况下进程在多文件替换之间中断，下次哈希校验会拒绝构建并报警，检出上一有效提交即可恢复。
+
+## 国内域名直连表（cn-direct）
+
+`GEOIP,CN,DIRECT` 对域名请求靠不住：2026-11-29 在主人的 Mac 上实测，解析到大陆 IP 的 `220-181-38-148.sslip.io` 走了 `FINAL,PROXY`；社区手册说 IP 类规则会替域名请求在本地查 DNS，2026-10-22 的日志里也见过域名请求命中 `GEOIP,CN,DIRECT`，推测要看当时本地查询能不能及时查到。所以没有显式规则的国内网站可能绕到国外。主配置因此在 `data/routing.json` 的全部直连分组之后、腾讯 IP / `.cn` / 局域网 / GEOIP / FINAL 之前加了一行 `DOMAIN-SET,<本仓库>/dist/rules/cn-direct.txt,DIRECT`。
+
+- **来源**：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) 的 `accelerated-domains.china.conf`，约 11 万个域名，许可 WTFPL（`licenses/dnsmasq-china-list-WTFPL.txt`）。快照 `vendor/dnsmasq-china-list.conf`，和其他来源一起每天自动跟踪；只读 `server=/域名/地址` 里的域名，不用其中的 DNS 地址。
+- **过滤**（`tools/build.py` 的 `cn_direct()`，各项去掉多少条记在 `reports/build.json` 的 `cn_direct`）：去掉整个顶级域（上游列了 `cn`、`top`、`wang` 等）和其他不合法的名字；去掉 `.cn` 下的域名（主配置已有 `DOMAIN-SUFFIX,cn,DIRECT`）；去掉主配置任何一条域名规则（直连、代理都算，包括旧配置的代理规则）已经管到的域名及其子域名，以及含代理关键词（`DOMAIN-KEYWORD`）的名字；去掉 `former_direct_now_proxy` 里的域名、它们的子域名和会把它们一并直连的上级域名；去掉已被表里上级域名覆盖的子域名。这些名单构建时现读，分组改了重新构建就行。输出排序，每行一个，前面带点（含全部子域名）。
+- **把关**：`tools/validate.py` 只放行这一条远程规则集：本仓库这张表、策略 DIRECT、排在除 FINAL 外全部 PROXY 规则之后；别的网址、别的策略、RULE-SET 一律拒绝；表里任何一条都不能等于或落在主配置按域名走代理的范围里。这一行不是必需的，删掉照样通过校验。
+- **增删幅度**：和其他来源同一道 20% 门槛、同一套「和上次接受的快照比」的逻辑，处理办法见上文「增删超过 20%」。这个文件不带生成时间，所以不查时效（`sources/upstreams.json` 的 `undated`），许可、数量、格式照查。首次导入也走这条路：没有接受过的快照时更新器会拦下并给出候选哈希，审核后运行 `python3 tools/upstream.py --source dnsmasq-china-list --accept-churn dnsmasq-china-list:<SHA-256>`；`--source` 只处理这一个来源，其他快照不动。
+- **某个网站不该直连**：把它加进 `data/routing.json` 的代理分组。显式代理规则排在这张表之前，构建也会把它从表里删掉。推送生效之前，可以先在设备本地模块的 `[Rule]` 加 `DOMAIN-SUFFIX,域名,PROXY`（模块规则先于主配置生效）。
+- **紧急停用整张表**：删掉 `tools/profiles.py` 的 `sections()` 里「国内常见域名直连」这一项，再删掉 `tests/test_cn_direct.py` 里随之失败的路由测试，`make build && make test` 后推送。设备更新主配置后，没有显式规则的国内网站恢复走代理。快照和每日跟踪不用动。
 
 ## 调整覆盖范围
 

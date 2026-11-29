@@ -9,6 +9,14 @@
       "source_timestamp": "2026-11-26T09:52:44+00:00",
       "url": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt"
     },
+    "dnsmasq-china-list": {
+      "bytes": 4013247,
+      "license_sha256": "f9e00539c44942d94e3c6d20f0c90e63e810ea181b10f16a252c93e4ea5cefd7",
+      "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
+      "observed_at": "2026-11-29T09:23:07+00:00",
+      "sha256": "614aa9da0bc26c4d956778ffc0657ac21cfde87f869d5c2430d660d5dd1dbb59",
+      "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf"
+    },
     "fmz-blockads": {
       "bytes": 464785,
       "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",

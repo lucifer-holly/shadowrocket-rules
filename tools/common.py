@@ -1,4 +1,5 @@
 """Small, strict rule compiler. Python standard library only; never executes inputs."""
+import functools
 import hashlib
 import ipaddress
 import json
@@ -6,6 +7,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Mainland domains the main configuration routes DIRECT through a DOMAIN-SET (built by tools/build.py).
+CN_DIRECT = 'dist/rules/cn-direct.txt'
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
@@ -35,6 +38,44 @@ def domain(value):
 def within(host, parent):
     return host == parent or host.endswith('.' + parent)
 
+def suffixes(host):
+    """The host and every domain above it, up to the top-level label."""
+    labels = host.split('.')
+    return ['.'.join(labels[i:]) for i in range(len(labels))]
+
+def dnsmasq_domains(body):
+    """Names of a dnsmasq list of `server=/name/address` lines, as (valid names, rejected names).
+
+    Any other active line is a format change and stops the import. The address is ignored. Names domain() refuses are
+    left out rather than stopping the import: upstream also lists whole top-level domains (cn, top, ...)."""
+    valid, rejected = set(), []
+    for num, raw in enumerate(body.decode('utf-8-sig').splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith('#'):
+            continue
+        match = re.fullmatch(r'server=/([^/\s]+)/[^/\s]+', line)
+        if not match:
+            raise ValueError(f'line {num}: unsupported dnsmasq line; conversion requires review')
+        try:
+            valid.add(domain(match[1]))
+        except ValueError:
+            rejected.append(match[1])
+    return valid, rejected
+
+@functools.lru_cache(maxsize=4)
+def _domain_set(path, stamp):
+    exact, covering = set(), set()
+    for raw in Path(path).read_text(encoding='utf-8').splitlines():
+        line = raw.strip()
+        if line and not line.startswith('#'):
+            (covering if line.startswith('.') else exact).add(domain(line[1:] if line.startswith('.') else line))
+    return frozenset(exact), frozenset(covering)
+
+def domain_set(path):
+    """A DOMAIN-SET file as (exact names, suffixes): `.example.com` is example.com and every name under it."""
+    info = Path(path).stat()
+    return _domain_set(str(path), (info.st_mtime_ns, info.st_size))
+
 def parse_rules(body, fmt):
     if fmt == 'loon-plugin-static':
         from plugin_import import items  # Lazy import: plugin_import depends on this module.
@@ -42,6 +83,11 @@ def parse_rules(body, fmt):
         if not result:
             raise ValueError('empty rules')
         return result
+    if fmt == 'dnsmasq-server':
+        names, _ = dnsmasq_domains(body)
+        if not names:
+            raise ValueError('empty rules')
+        return {('DOMAIN-SUFFIX', name) for name in names}
     text = body.decode('utf-8-sig')
     if '<html' in text[:500].lower() or '<!doctype' in text[:500].lower():
         raise ValueError('HTML returned instead of rules')
