@@ -161,20 +161,23 @@ class MainlandDomainSetTests(unittest.TestCase):
     def route(self, host, **kwargs):
         return route_for_test(self.text, host, **kwargs)
 
-    def test_geoip_does_not_catch_domain_requests(self):
-        # Device measurement on the owner's Mac, 2026-11-29: http://220-181-38-148.sslip.io/ resolves to the mainland address
-        # 220.181.38.148 but went to FINAL,PROXY. Logs from 2026-10-22 do show domain requests matched by GEOIP,CN,DIRECT
-        # (tests/test_devicelog.py), so GEOIP for a name depends on a local lookup succeeding in time and cannot be relied
-        # on: the evaluator credits it to addresses only, and mainland names must be covered by domain rules (this set).
-        self.assertEqual(self.route('220-181-38-148.sslip.io', destination_ip='220.181.38.148', country='CN'), 'PROXY')
-        self.assertEqual(self.route('220.181.38.148', destination_ip='220.181.38.148', country='CN'), 'DIRECT')
+    def test_geoip_for_names_needs_the_local_lookup(self):
+        # Owner's Mac, 2026-11-29. With DoH given by host name, http://220-181-38-148.sslip.io/ (a mainland address) went
+        # to FINAL,PROXY: the local lookup failed. Retest at 10:00 UTC with DoH given by IP: http://223-109-82-212.sslip.io/
+        # (a Baidu address) went direct through GEOIP,CN,DIRECT and http://1-0-0-1.sslip.io/ used the proxy.
+        self.assertEqual(self.route('223-109-82-212.sslip.io', destination_ip='223.109.82.212', country='CN'), 'DIRECT')
+        self.assertEqual(self.route('1-0-0-1.sslip.io', destination_ip='1.0.0.1', country='AU'), 'PROXY')
+        self.assertEqual(self.route('220-181-38-148.sslip.io', country='CN'), 'PROXY')  # no address: the lookup failed
+        self.assertEqual(self.route('220.181.38.148', country='CN'), 'DIRECT')
+        # The domain set does not depend on that lookup at all.
+        self.assertEqual(self.route('www.csdn.net', country='CN'), 'DIRECT')
 
     def test_mainland_sites_without_an_explicit_rule_go_direct_through_the_set(self):
         without = self.text.replace(self.line + '\n', '')
         for host in ['csdn.net', 'cnblogs.com', 'zhipin.com', 'gitee.com', '51cto.com', 'cnki.net']:
             with self.subTest(host=host):
                 self.assertIn(host, self.upstream)
-                # No explicit rule names them: without the set they fall through to the proxy.
+                # No explicit rule names them: without the set, and without a local lookup, they fall through to the proxy.
                 self.assertEqual(route_for_test(without, 'www.' + host, country='CN'), 'PROXY')
                 self.assertEqual(self.route(host, country='US'), 'DIRECT')
                 self.assertEqual(self.route('www.' + host, country='US'), 'DIRECT')

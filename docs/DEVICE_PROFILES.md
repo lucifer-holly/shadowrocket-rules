@@ -60,7 +60,7 @@
 | 3 | AI（ChatGPT、Claude、Perplexity、Grok、Cursor、GitHub Copilot 等）、Google/YouTube、学术站、Netflix、Akamai、GitHub/Docker/Hugging Face、PayPal、Microsoft 在线账户与 Office/Outlook、Apple News | PROXY |
 | 4 | Apple：App Store、iCloud、系统更新；Microsoft：Windows/Office 下载、系统更新、VS Code 扩展 | DIRECT |
 | 5 | 国内常用 App、银行与支付（微信、QQ、支付宝、淘宝、京东、哔哩哔哩、小红书、美团、知乎、微博、抖音等） | DIRECT |
-| 5½ | 国内域名直连表：本仓库从 dnsmasq-china-list 生成的约 11 万个国内域名（`DOMAIN-SET`，2026-11-29 起；GEOIP 对域名请求靠不住，见 [MAINTENANCE](MAINTENANCE.md#国内域名直连表cn-direct)），以及腾讯 IP 段 | DIRECT |
+| 5½ | 国内域名直连表：本仓库从 dnsmasq-china-list 生成的约 11 万个国内域名（`DOMAIN-SET`，2026-11-29 起：国内网站按域名直接命中，不用先在本地查 DNS 再按 GEOIP 分流，见 [MAINTENANCE](MAINTENANCE.md#国内域名直连表cn-direct)），以及腾讯 IP 段 | DIRECT |
 | 6 | 其余 `.cn` 域名、局域网、解析到中国大陆的 IP | DIRECT |
 | 7 | 其余流量 | PROXY |
 
@@ -70,6 +70,7 @@
 - `PROXY` 就是首页选中的节点。
 - 旧配置里的海外学术站点、Steam、PT 站等 DIRECT 项不再整体继承：解析到海外 IP 时走代理，完整名单见 `data/routing.json` 的 `former_direct_now_proxy`。
 - 私人服务器 IP 和私人域名不写进公开仓库。位于中国大陆的服务器（包括非 22 端口的 SSH）会被第 6 步的中国大陆 IP 直连覆盖。确实需要额外私人例外时，把规则加进手机的本地证书模块的 `[Rule]` 段；Mac 上同样新建一个本地模块。
+- 测 SSH 走哪条线，要读到服务器的 SSH 欢迎行（`SSH-2.0-…`）。`nc -z` 只做 TCP 握手就关掉，Shadowrocket 根本不会建立出站连接，看不出分流结果（服务器那边 2026-11-29 实测）。
 - 规则只处理进入 Shadowrocket 的流量。Mac 终端 SSH、Python 数据库连接是否经过客户端，取决于虚拟网卡和系统代理设置。
 
 ## 节点与 IPv6
@@ -79,7 +80,7 @@
 - 代理链断了：「代理通过」指向的节点没了（例如订阅更新后改了名），按手册（`close-if-proxy-chain-missing` 一节），Shadowrocket 默认跳过前置、直接连后面的节点，这条线路就会连不上。先在首页切回直连节点，再到中转用的节点右侧 `ⓘ` →「代理通过」重新选前置。
 - 机场入口映射（2026-11-27）：机场订阅里节点的地址是几个入口域名，机场自己的托管配置用 `[Host]` 把它们映射到离主人更近的入口，并打开 `use-local-host-item-for-proxy = true`（隐式参数，手册：有本地映射时，代理连接用映射后的地址，而不是原来的主机名）。入口域名是机场只给付费用户的，不进公开仓库：手机和 Mac 上各建一个本机模块（配置 → 模块 → 新建模块），只写这个开关和映射。机场的订阅只在首页导入节点（首页的订阅不会带进配置里的 `[Host]` 和开关，所以才要这个模块）；不要在「配置」页使用机场的托管配置，那会整份替换主配置。手册说模块可以设通用参数、优先级高于配置，所以主配置里这个开关保持 `false`，`[Host]` 只有 `localhost`（`tools/validate.py` 检查）。设备上开关是开的，以后不要往主配置或公开模块里加别的 `[Host]` 映射：被映射的域名走代理时，会改用映射后的地址，不再由服务器解析。入口域名变了，只改设备上的模块。
 - UDP（例如国外 App 的语音通话）：机场的 SS 订阅不转 UDP，Trojan 订阅转，但另一个对话 2026-11-27 的测试里 Trojan 更差，主人没有改用。前置是 SS 时，经中转的 UDP 会被主配置的 `udp-policy-not-supported-behaviour = REJECT` 直接拒绝（不会改走直连），国外 App 的通话只能靠 App 自己退回 TCP。以后要让 UDP 走中转：前置换成转 UDP 的节点，「设置 → UDP → 启用转发」、订阅和中转用的节点右侧 `ⓘ` 里的「UDP转发」都打开，服务器那边也要放行这条线路的 UDP；代理链能不能转 UDP 手册没写，没验证过。UDP 443 照样被 `block-quic` 屏蔽（下面一条）。国内 App 的通话走直连，不受影响。
-- DNS：`dns-server = https://223.5.5.5/dns-query, https://1.12.12.12/dns-query`（阿里 DNS 和腾讯 DNSPod 的 DoH，DNS over HTTPS，即经 HTTPS 加密的 DNS 查询），`fallback-dns-server = 223.5.5.5, 119.29.29.29`（同样两家的普通 DNS）。沿革：11-02 之前是 `system`，用流量时运营商 DNS 解析部分代理服务器的域名超时，节点能测延迟却用不了，Wi-Fi 下正常，主人在手机和 Mac 上本地改成阿里、腾讯后恢复；2026-11-02 起是这两家的明文地址；11-29 主人要求改成 DoH（先用 `dns.alidns.com`、`doh.pub` 两个域名，当天主人在 iPhone 和 Mac 上确认正常），同日按服务器那边的检查改成按 IP 写、兜底不再用 `system`：DoH 写域名时要先靠系统 DNS 查出它的地址，兜底又是系统 DNS，运营商 DNS 出问题时会一起失效。DoH 让运营商看不到查询内容；但它**不防 DNS 污染**：阿里 DoH 对被墙的域名照样返回假地址（服务器那边实测 `www.google.com` 返回 Facebook 的 IP），只是分流按域名把这类域名送去代理、由服务器解析，所以不受影响。直连网站的 HTTPS 握手里仍带明文域名（SNI，Server Name Indication，服务器名称指示），DoH 管不到。不用 1.1.1.1、8.8.8.8 这类国外 DNS（国内直连查询容易被干扰）。按社区手册：「DNS覆写」只解析直连类的域名，走代理的域名由代理服务器解析；没设 `proxy-dns-server` 时，节点的域名也用它解析；几个地址并行查询，用先返回的结果；支持 HTTP/3 的 DoH 会自动改走 HTTP/3（QUIC，UDP 443），链接后加 `#no-h3` 可以关掉（`block-quic = all` 管不管 Shadowrocket 自己的 DNS 查询，手册没写；11-29 真机上 DNS 正常，没有退回）；覆写查询失败或超过 2 秒，退回「备用DNS」。在设备上核对：配置 → 主配置右侧 `ⓘ` →「通用」→「DNS覆写」；DNS 日志（数据 → 代理 → DNS → 启用日志记录）记录每次查询由哪个 DNS 处理、用了多久。
+- DNS：`dns-server = https://223.5.5.5/dns-query, https://1.12.12.12/dns-query`（阿里 DNS 和腾讯 DNSPod 的 DoH，DNS over HTTPS，即经 HTTPS 加密的 DNS 查询），`fallback-dns-server = 223.5.5.5, 119.29.29.29`（同样两家的普通 DNS）。沿革：11-02 之前是 `system`，用流量时运营商 DNS 解析部分代理服务器的域名超时，节点能测延迟却用不了，Wi-Fi 下正常，主人在手机和 Mac 上本地改成阿里、腾讯后恢复；2026-11-02 起是这两家的明文地址；11-29 主人要求改成 DoH（先用 `dns.alidns.com`、`doh.pub` 两个域名，当天主人在 iPhone 和 Mac 上确认正常），同日按服务器那边的检查改成按 IP 写、兜底不再用 `system`：DoH 写域名时要先靠系统 DNS 查出它的地址，兜底又是系统 DNS，运营商 DNS 出问题时会一起失效。11-29 10:00 UTC 在 Mac 上复测：Shadowrocket 连上了 223.5.5.5 和 1.12.12.12 的 443 端口，证书含 IP，校验通过；改成按 IP 之后，GEOIP 对域名请求也生效了（之前按主机名时没生效，推测是本地查询失败）。DoH 让运营商看不到查询内容；但它**不防 DNS 污染**：阿里 DoH 对被墙的域名照样返回假地址（服务器那边实测 `www.google.com` 返回 Facebook 的 IP），只是分流按域名把这类域名送去代理、由服务器解析，所以不受影响。直连网站的 HTTPS 握手里仍带明文域名（SNI，Server Name Indication，服务器名称指示），DoH 管不到。不用 1.1.1.1、8.8.8.8 这类国外 DNS（国内直连查询容易被干扰）。按社区手册：「DNS覆写」只解析直连类的域名，走代理的域名由代理服务器解析；没设 `proxy-dns-server` 时，节点的域名也用它解析；几个地址并行查询，用先返回的结果；支持 HTTP/3 的 DoH 会自动改走 HTTP/3（QUIC，UDP 443），链接后加 `#no-h3` 可以关掉（`block-quic = all` 管不管 Shadowrocket 自己的 DNS 查询，手册没写；11-29 真机上 DNS 正常，没有退回）；覆写查询失败或超过 2 秒，退回「备用DNS」。在设备上核对：配置 → 主配置右侧 `ⓘ` →「通用」→「DNS覆写」；DNS 日志（数据 → 代理 → DNS → 启用日志记录）记录每次查询由哪个 DNS 处理、用了多久。
 - 不用自动切换分组：2026-10-28 试过 `fallback` 分组（「自动切换」，直连节点在前、另一个节点在后），服务器拦掉主人网络到直连节点 443 端口的连接后，分组仍停在直连节点、网页打不开；日志里分组对另一个节点做过健康检查，流量却没切过去，直到主人手动换节点。主人决定不再自动切换，当天撤回。原因推测和 Shadowrocket 的 fallback 判定方式或 `select=0` 有关，未证实。
 - 主人的服务器丢弃 QUIC（UDP 443）。2026-11-02 起主配置 `[General]` 的 `block-quic = all` 在设备上就屏蔽所有 UDP 443（直连和代理都算），App 直接走 TCP；日志里 UDP 443 被拒绝或没有响应是正常的。这是 Shadowrocket 的「隐式参数」，「通用」页上没有开关，要看就在 配置 → 点主配置 →「预览配置」里找这一行。当天先用过一条同样效果的 REJECT 规则，真机可用，为了让主配置不带 REJECT 换成了这个选项。
 

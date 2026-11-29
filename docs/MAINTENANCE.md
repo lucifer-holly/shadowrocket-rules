@@ -78,7 +78,7 @@ make test
 
 ## 国内域名直连表（cn-direct）
 
-`GEOIP,CN,DIRECT` 对域名请求靠不住：2026-11-29 在主人的 Mac 上实测，解析到大陆 IP 的 `220-181-38-148.sslip.io` 走了 `FINAL,PROXY`；社区手册说 IP 类规则会替域名请求在本地查 DNS，2026-10-22 的日志里也见过域名请求命中 `GEOIP,CN,DIRECT`，推测要看当时本地查询能不能及时查到。所以没有显式规则的国内网站可能绕到国外。主配置因此在 `data/routing.json` 的全部直连分组之后、腾讯 IP / `.cn` / 局域网 / GEOIP / FINAL 之前加了一行 `DOMAIN-SET,<本仓库>/dist/rules/cn-direct.txt,DIRECT`。
+`GEOIP,CN,DIRECT` 要先在本地把域名查成地址，才能匹配域名请求。2026-11-29 用按主机名写的 DoH 时，在主人的 Mac 上实测，解析到大陆 IP 的 `220-181-38-148.sslip.io` 走了 `FINAL,PROXY`；同日改成按 IP 写的 DoH 后复测，`223-109-82-212.sslip.io`（百度的地址）直连、`1-0-0-1.sslip.io` 走代理，GEOIP 生效（推测之前是 DoH 的主机名要先靠系统 DNS 查出地址，本地查询失败）。直连表照样保留：国内网站按域名直接命中，省一次本地解析，也少把域名交给国内 DNS；本地查询失败时它也兜得住。主配置因此在 `data/routing.json` 的全部直连分组之后、腾讯 IP / `.cn` / 局域网 / GEOIP / FINAL 之前加了一行 `DOMAIN-SET,<本仓库>/dist/rules/cn-direct.txt,DIRECT`。
 
 - **来源**：[felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) 的 `accelerated-domains.china.conf`，约 11 万个域名，许可 WTFPL（`licenses/dnsmasq-china-list-WTFPL.txt`）。快照 `vendor/dnsmasq-china-list.conf`，和其他来源一起每天自动跟踪；只读 `server=/域名/地址` 里的域名，不用其中的 DNS 地址。
 - **过滤**（`tools/build.py` 的 `cn_direct()`，各项去掉多少条记在 `reports/build.json` 的 `cn_direct`）：去掉整个顶级域（上游列了 `cn`、`top`、`wang` 等）和其他不合法的名字；去掉 `.cn` 下的域名（主配置已有 `DOMAIN-SUFFIX,cn,DIRECT`）；去掉主配置任何一条域名规则（直连、代理都算，包括旧配置的代理规则）已经管到的域名及其子域名，以及含代理关键词（`DOMAIN-KEYWORD`）的名字；去掉 `former_direct_now_proxy` 里的域名、它们的子域名和会把它们一并直连的上级域名；去掉已被表里上级域名覆盖的子域名。这些名单构建时现读，分组改了重新构建就行。输出排序，每行一个，前面带点（含全部子域名）。

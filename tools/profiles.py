@@ -90,8 +90,8 @@ def sections(root):
               (MANUAL_TITLE, rule_list(root / 'data/manual-direct.list', 'DIRECT')),
               (LEGACY_TITLE, rule_list(root / 'data/legacy-proxy.list', 'PROXY')),
               *proxy_groups, *direct_groups,
-              # GEOIP,CN cannot be relied on for domain requests (a mainland name went to the proxy on the owner's Mac,
-              # 2026-11-29). This repository's set (tools/build.py) names mainland sites; it follows every PROXY rule.
+              # Mainland sites go direct by name, without a local lookup for GEOIP (which failed while DoH was given by host
+              # name, 2026-11-29). This repository's set (tools/build.py) names them; it follows every PROXY rule.
               ('国内常见域名直连（本仓库生成的域名表，排在全部代理规则之后）', [f'DOMAIN-SET,{repo_base(root)}/{CN_DIRECT},DIRECT']),
               ('腾讯 IP 直连', asn), ('其余 .cn 域名', ['DOMAIN-SUFFIX,cn,DIRECT']), ('局域网', lan),
               ('中国大陆 IP 直连', ['GEOIP,CN,DIRECT']), ('其余流量走代理', ['FINAL,PROXY'])]
@@ -121,16 +121,17 @@ def profile(root, base):
 def route_for_test(text, host, port=443, destination_ip=None, country=None, user_agent='', asn=None, root=ROOT):
     """Small static policy evaluator, not a Shadowrocket or DNS emulator.
 
-    GEOIP matches only a request whose host is an IP address. On the owner's Mac (2026-11-29) a domain request did not
-    match GEOIP,CN,DIRECT although the name resolved to a mainland address, while 2026-10-22 logs show other names that
-    did; GEOIP for names depends on a local lookup, so routing must not rely on it and domain hosts never match it here.
+    GEOIP matches when the request has an address: an IP host, or a name whose local lookup the caller supplies as
+    destination_ip. On the owner's Mac (2026-11-29) a name resolving to a mainland address went to the proxy while DoH
+    was given by host name, and the same test went direct after DoH was given by IP: GEOIP for a name works only when
+    the local lookup does. A name without destination_ip models a failed lookup.
     DOMAIN-SET reads the local file of this repository that the URL names."""
     section = None
-    address = ipaddress.ip_address(destination_ip) if destination_ip else None
     try:
         literal = ipaddress.ip_address(host)
     except ValueError:
         literal = None
+    address = ipaddress.ip_address(destination_ip) if destination_ip else literal
     def domain_set_matches(url):
         base = repo_base(root) + '/'
         rel = url[len(base):] if url.startswith(base) else ''
@@ -156,7 +157,7 @@ def route_for_test(text, host, port=443, destination_ip=None, country=None, user
         if kind == 'IP-ASN':
             return asn == int(value)
         if kind == 'GEOIP':
-            return literal is not None and country == value
+            return address is not None and country == value
         if kind == 'DOMAIN-SET':
             return literal is None and domain_set_matches(value)
         raise ValueError('unsupported static test rule: ' + kind)

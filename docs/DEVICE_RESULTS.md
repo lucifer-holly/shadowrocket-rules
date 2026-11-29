@@ -47,3 +47,6 @@
 | 2026-11-17 | iPhone / iOS 27 | 中信银行 | — | ②解密 `wap.citicbank.cn:6443` 和 `wap.bank.ecitic.com` 之后 | 启动 | 直接不能用 | — | 11:09 日志：`https://wap.citicbank.cn:6443/NMBFOServer/a.do` 显示为完整网址，证实 Shadowrocket 认 `主机:端口`；App 重试 3 次后停下。主人要求撤回，同日删掉中信的全部规则和解密 |
 | 2026-11-17 | iPhone / iOS 27 | 京东 16.0.70 | — | 关掉② / 打开②并打开 HTTP/2 解密 | 浏览 | 关掉②不卡；开 HTTP/2 仍卡 | — | 主人对比；同日②不再解密 `api.m.jd.com`、`m.360buyimg.com`，待主人确认开着②也不卡 |
 | 2026-11-29 | iPhone、Mac | — | 按给的步骤：手机用流量，Mac 用平常的网络 | 主配置 `16328df`（`dns-server` 改为阿里、腾讯的 DoH） | 国内网站、机场节点测速、三条线路 | 都正常 | — | 主人按 7 步确认：「DNS覆写」显示两个 DoH 地址；DNS 日志里由这两个地址处理，响应都在 2 秒以内 |
+| 2026-11-29 | Mac | — | 服务器那边测 | 主配置 `0e2a32b`（按 IP 的 DoH、国内域名直连表、Penn/GitHub 排在 SSH 规则前） | DNS、国内网站、SSH | 都通过 | Claude、ChatGPT、Google、Netflix（台湾区）、WRDS 网页、arXiv 正常 | 10:00 UTC：Shadowrocket 连上 223.5.5.5、1.12.12.12 的 443 端口，证书含 IP；csdn.net、cnblogs.com、gitee.com、chinakaoyan.com 直连；wrds-cloud.wharton.upenn.edu:22、github.com:22 走代理（要读到 SSH 欢迎行才算，`nc -z` 测不出） |
+| 2026-11-29 | Mac | — | 服务器那边测 | 同上 | GEOIP 对域名请求 | 生效 | — | `223-109-82-212.sslip.io`（百度的地址）直连，`1-0-0-1.sslip.io` 走代理；同日早些时候用按主机名的 DoH 时，`220-181-38-148.sslip.io` 走了代理 |
+| 2026-11-29 | iPhone | — | — | 同上 | 直连表 | 更新后没有直连表里的域名经过代理 | 内存、掉线待主人观察几天 | 从服务器日志间接看 |
