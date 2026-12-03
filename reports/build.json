@@ -1,6 +1,6 @@
 {
   "app_modules": 15,
-  "base_rules": 149042,
+  "base_rules": 148861,
   "cn_direct": {
     "covered_by_parent": 6,
     "entries": 109241,
@@ -10,7 +10,7 @@
     "source_names": 109506,
     "under_cn": 0
   },
-  "covered_by_parent": 13570,
+  "covered_by_parent": 13200,
   "device_verified": false,
   "exceptions": [
     {
@@ -156,10 +156,6 @@
     {
       "reason": "Netflix 游戏（Solitaire）启动时唯一被拦的请求，拦掉后配置模式下打不开（2026-10-24 设备日志）；这是崩溃上报，放行不影响去广告",
       "rule": "DOMAIN-SUFFIX,events.backtrace.io"
-    },
-    {
-      "reason": "保留既有 AI 应用功能配置例外；不放行整个通用遥测域名树",
-      "rule": "DOMAIN-SUFFIX,events.statsigapi.net"
     },
     {
       "reason": "保留既有 AI 应用功能配置例外；不放行整个通用遥测域名树",
@@ -408,17 +404,17 @@
       "rewrites": 1121
     }
   },
-  "lite_rules": 81677,
+  "lite_rules": 81752,
   "observe_until": null,
   "observed_mitm_hosts": [],
-  "protected_removed": 95,
+  "protected_removed": 94,
   "response_routes": 3,
   "source_counts": {
-    "anti-ad": 100540,
-    "hagezi-light": 80882,
+    "anti-ad": 100562,
+    "hagezi-light": 80742,
     "plugin_domains": 2565
   },
-  "unique_before_policy": 162707,
+  "unique_before_policy": 162155,
   "url_rewrites": 19,
   "weibo_rewrites": 11,
   "weibo_script_paths": 34
