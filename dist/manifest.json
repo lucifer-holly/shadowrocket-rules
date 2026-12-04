@@ -20,14 +20,14 @@
     "dist/modules/apps/xianyu.sgmodule": "f411cb0b68e29ac7b0179c092c8cf374616c2688230da9336727529f9ac86c2d",
     "dist/modules/apps/xiaohongshu.sgmodule": "39555ecded1a4d3b1be69c2ab95a1ae0fa94d17860ca52f1dd9dfa9efab4406e",
     "dist/modules/apps/zhihu.sgmodule": "9121a92f08f96854b1f2edf52c419f384a0e5ab4f919c117b7f656d427e55ba8",
-    "dist/modules/base.sgmodule": "a16a211bacfff32863c726e66e4ccd524b042e2295f50b17fb11a7e21dcadcda",
-    "dist/modules/lite.sgmodule": "c9a896b133e22cb81d6d8fd14ffde49292fe35dce70f1d3c01a0d062994a8161",
+    "dist/modules/base.sgmodule": "333ed361141962c902a254e65796ad11ac855033b78dd0dceff7a73cfde9e3bd",
+    "dist/modules/lite.sgmodule": "01ad9c0edc42bd02a7f1d7ba3963cb860127e364d0d4470b0232ba8e6c5ab660",
     "dist/modules/response-cleaner.sgmodule": "c9e964656b5e87543d9e06f5ccf87a87ed2c47aceda1acbdce64f586fcc5d5ba",
     "dist/modules/weibo.sgmodule": "4c8a60b6ebf990709837120ca2a8667299ca1fbcffd7ad8b32ef88d25d4c60e4",
     "dist/modules/youtube.sgmodule": "82f641f613dd7d1aa70a2c561aaaa97ca1edc934a6fe99e8356f168cf7169f2c",
-    "dist/rules/base.list": "403321396c3d43f16778e85ab1f7893ad503a415e2c504a9139b56ed35ef9020",
-    "dist/rules/cn-direct.txt": "53ea707646e4b3636a45df222e3201a50aab4e22b343ccc49df5b1c323faa69e",
-    "dist/rules/lite.list": "20d93173ccd2d3ad3ae97adeb0876b025b8d15e2284ecc53a4a185f04477908d",
+    "dist/rules/base.list": "401d8bb5f3de8cefaf4bd2d6aba094190dfea62f11f0fe7873b17666418cc861",
+    "dist/rules/cn-direct.txt": "96c033be64153159d3f4d17d22ab121daa528934bcde8811235c44b48400353c",
+    "dist/rules/lite.list": "fe4a1c366e68f1354c3f195f3f76cbcf07cc1b7c5e9c993222228447b4f3991a",
     "dist/scripts/response-cleaner.6b20dcae66dabac8f0768336668b4c3153d2f81cd156b20e730d88b672b829c9.js": "6b20dcae66dabac8f0768336668b4c3153d2f81cd156b20e730d88b672b829c9",
     "dist/scripts/response-cleaner.abcb8c4c7163d760017cbfda6efb7deedd4f41c9b8f347488461df5085933ddc.js": "abcb8c4c7163d760017cbfda6efb7deedd4f41c9b8f347488461df5085933ddc",
     "dist/scripts/response-cleaner.cc166aa1430f8b2577af0b32922a24793239dd3617ed815b90115b14f7b1b9dc.js": "cc166aa1430f8b2577af0b32922a24793239dd3617ed815b90115b14f7b1b9dc",
@@ -53,11 +53,11 @@
       "url": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt"
     },
     "dnsmasq-china-list": {
-      "bytes": 4013247,
+      "bytes": 4009444,
       "license_sha256": "f9e00539c44942d94e3c6d20f0c90e63e810ea181b10f16a252c93e4ea5cefd7",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-11-29T09:23:07+00:00",
-      "sha256": "614aa9da0bc26c4d956778ffc0657ac21cfde87f869d5c2430d660d5dd1dbb59",
+      "observed_at": "2026-12-04T05:13:47+00:00",
+      "sha256": "04e4ca36cd3c840f4552270483ff5c1894de55719d0ff7cf6fa5724e1adf0f6f",
       "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf"
     },
     "fmz-blockads": {
@@ -70,12 +70,12 @@
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAds.plugin"
     },
     "hagezi-light": {
-      "bytes": 1765875,
+      "bytes": 1769508,
       "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-12-03T03:49:35+00:00",
-      "sha256": "d9e4bbded870512db93ef32badc355882aae0991e55007b9c9689a254f7700e3",
-      "source_timestamp": "2026-12-02T19:01:00+00:00",
+      "observed_at": "2026-12-04T05:13:47+00:00",
+      "sha256": "38b280a3f1b9ffce5b27b8e95a089079a499af720222ddb0cd86e2e59342dbeb",
+      "source_timestamp": "2026-12-03T23:07:00+00:00",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/light-onlydomains.txt"
     }
   }
