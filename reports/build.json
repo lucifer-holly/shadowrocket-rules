@@ -1,6 +1,6 @@
 {
   "app_modules": 15,
-  "base_rules": 148816,
+  "base_rules": 154767,
   "cn_direct": {
     "covered_by_parent": 6,
     "entries": 109144,
@@ -10,7 +10,7 @@
     "source_names": 109409,
     "under_cn": 0
   },
-  "covered_by_parent": 13222,
+  "covered_by_parent": 13299,
   "device_verified": false,
   "exceptions": [
     {
@@ -404,17 +404,17 @@
       "rewrites": 1121
     }
   },
-  "lite_rules": 81893,
+  "lite_rules": 94395,
   "observe_until": null,
   "observed_mitm_hosts": [],
   "protected_removed": 94,
   "response_routes": 3,
   "source_counts": {
-    "anti-ad": 100562,
-    "hagezi-light": 80883,
+    "anti-ad": 101200,
+    "hagezi-light": 93405,
     "plugin_domains": 2565
   },
-  "unique_before_policy": 162132,
+  "unique_before_policy": 168160,
   "url_rewrites": 19,
   "weibo_rewrites": 11,
   "weibo_script_paths": 34
