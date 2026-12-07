@@ -26,7 +26,7 @@
     "dist/modules/weibo.sgmodule": "4c8a60b6ebf990709837120ca2a8667299ca1fbcffd7ad8b32ef88d25d4c60e4",
     "dist/modules/youtube.sgmodule": "82f641f613dd7d1aa70a2c561aaaa97ca1edc934a6fe99e8356f168cf7169f2c",
     "dist/rules/base.list": "aaca0a8ce5d8944ab604560936e0e689c8a7427f5c9620a4d2104c27da9683a1",
-    "dist/rules/cn-direct.txt": "96c033be64153159d3f4d17d22ab121daa528934bcde8811235c44b48400353c",
+    "dist/rules/cn-direct.txt": "e0cc05c6a6fe910b5e9e7ec36de465907b84369d2f419349776d32fe67bc6f7d",
     "dist/rules/lite.list": "ef6d303870b74cb97a0ee7d7e0f0ce5597d0bcd5967cada599f0b2f945dc733b",
     "dist/scripts/response-cleaner.6b20dcae66dabac8f0768336668b4c3153d2f81cd156b20e730d88b672b829c9.js": "6b20dcae66dabac8f0768336668b4c3153d2f81cd156b20e730d88b672b829c9",
     "dist/scripts/response-cleaner.abcb8c4c7163d760017cbfda6efb7deedd4f41c9b8f347488461df5085933ddc.js": "abcb8c4c7163d760017cbfda6efb7deedd4f41c9b8f347488461df5085933ddc",
@@ -53,19 +53,19 @@
       "url": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt"
     },
     "dnsmasq-china-list": {
-      "bytes": 4009444,
+      "bytes": 3983409,
       "license_sha256": "f9e00539c44942d94e3c6d20f0c90e63e810ea181b10f16a252c93e4ea5cefd7",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-12-04T05:13:47+00:00",
-      "sha256": "04e4ca36cd3c840f4552270483ff5c1894de55719d0ff7cf6fa5724e1adf0f6f",
+      "observed_at": "2026-12-07T15:20:02+00:00",
+      "sha256": "d1f6b9b2e798af88b675c588d00e5e10f4add0a30e9429eabfd23a8544aa0cc0",
       "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf"
     },
     "fmz-blockads": {
-      "bytes": 464781,
+      "bytes": 464752,
       "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-12-06T13:29:31+00:00",
-      "sha256": "b9c03aa71dc493a61b2bbd0fabfb7eec9960a4e20e3d850a56dc1db72e6d21a7",
+      "observed_at": "2026-12-07T15:20:02+00:00",
+      "sha256": "5ac56d67271ee2d5faf58a7b7654bb03d056061f4fe70d1e9fb4cb7f635f5b4a",
       "source_timestamp": "2026-11-25T21:36:18+08:00",
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAds.plugin"
     },
