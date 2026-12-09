@@ -18,11 +18,11 @@
       "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf"
     },
     "fmz-blockads": {
-      "bytes": 464752,
+      "bytes": 464606,
       "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-12-07T15:20:02+00:00",
-      "sha256": "5ac56d67271ee2d5faf58a7b7654bb03d056061f4fe70d1e9fb4cb7f635f5b4a",
+      "observed_at": "2026-12-09T17:55:38+00:00",
+      "sha256": "635691e88e8df51300189eb85dc281adf07a3930bfdfdc727d13cbd12d674430",
       "source_timestamp": "2026-11-25T21:36:18+08:00",
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAds.plugin"
     },
