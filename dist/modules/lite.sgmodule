@@ -7526,6 +7526,7 @@ DOMAIN-SUFFIX,adimg-d01.moneycontrol.com,REJECT
 DOMAIN-SUFFIX,adimg.com.com,REJECT
 DOMAIN-SUFFIX,adimg.mobile.sina.cn,REJECT
 DOMAIN-SUFFIX,adimg.uve.weibo.com,REJECT
+DOMAIN-SUFFIX,adimg.vue.weibo.com,REJECT
 DOMAIN-SUFFIX,adimg1.chosun.com,REJECT
 DOMAIN-SUFFIX,adimg3.search.naver.net,REJECT
 DOMAIN-SUFFIX,adimgs.sapo.pt,REJECT
@@ -8333,6 +8334,7 @@ DOMAIN-SUFFIX,ads.autopay.pl,REJECT
 DOMAIN-SUFFIX,ads.autotrader.com,REJECT
 DOMAIN-SUFFIX,ads.avito.com,REJECT
 DOMAIN-SUFFIX,ads.aws.dev.compagniedesalpes.fr,REJECT
+DOMAIN-SUFFIX,ads.aws.viber.com,REJECT
 DOMAIN-SUFFIX,ads.awsflds.autotrader.com,REJECT
 DOMAIN-SUFFIX,ads.b10f.jp,REJECT
 DOMAIN-SUFFIX,ads.baadesaba.ir,REJECT
@@ -9248,6 +9250,7 @@ DOMAIN-SUFFIX,ads.vg.no,REJECT
 DOMAIN-SUFFIX,ads.vgchartz.com,REJECT
 DOMAIN-SUFFIX,ads.viamedica.pl,REJECT
 DOMAIN-SUFFIX,ads.viaon.de,REJECT
+DOMAIN-SUFFIX,ads.viber.com,REJECT
 DOMAIN-SUFFIX,ads.villeroy-boch.net,REJECT
 DOMAIN-SUFFIX,ads.vipsxxx.com,REJECT
 DOMAIN-SUFFIX,ads.vipulanand.in,REJECT
@@ -11735,6 +11738,8 @@ DOMAIN-SUFFIX,aliptaegivers.com,REJECT
 DOMAIN-SUFFIX,alishops.ru,REJECT
 DOMAIN-SUFFIX,alisontaylorphotography.com,REJECT
 DOMAIN-SUFFIX,alissl.ucdl.pp.uc.cn,REJECT
+DOMAIN-SUFFIX,alitui.weibo.com,REJECT
+DOMAIN-SUFFIX,alitui.weibo.com.cn,REJECT
 DOMAIN-SUFFIX,aliunion.cn.yahoo.com,REJECT
 DOMAIN-SUFFIX,alivcd.com,REJECT
 DOMAIN-SUFFIX,aliveclock.info,REJECT
@@ -23894,6 +23899,7 @@ DOMAIN-SUFFIX,biyolojisitesi.net,REJECT
 DOMAIN-SUFFIX,biyrseggdidiy.site,REJECT
 DOMAIN-SUFFIX,biz.live.xunlei.com,REJECT
 DOMAIN-SUFFIX,biz.weibo.com,REJECT
+DOMAIN-SUFFIX,biz.weibo.com.cn,REJECT
 DOMAIN-SUFFIX,biz4.sandai.net,REJECT
 DOMAIN-SUFFIX,biz5.kankan.com,REJECT
 DOMAIN-SUFFIX,bizad.nikkeibp.co.jp,REJECT
@@ -35655,6 +35661,7 @@ DOMAIN-SUFFIX,dp.idealista.com.greylabeldelivery.com,REJECT
 DOMAIN-SUFFIX,dp.idealista.fr.greylabeldelivery.com,REJECT
 DOMAIN-SUFFIX,dp.idealista.it.greylabeldelivery.com,REJECT
 DOMAIN-SUFFIX,dp.idealista.pt.greylabeldelivery.com,REJECT
+DOMAIN-SUFFIX,dp.im.weibo.cn,REJECT
 DOMAIN-SUFFIX,dp.rentalia.com.greylabeldelivery.com,REJECT
 DOMAIN-SUFFIX,dp0ehf-cdn-settings.appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,dp0ehf-conversions.appsflyersdk.com,REJECT
@@ -43089,6 +43096,7 @@ DOMAIN-SUFFIX,game.kuwo.cn,REJECT
 DOMAIN-SUFFIX,game.res.meizu.com,REJECT
 DOMAIN-SUFFIX,game.subway.uu.cc,REJECT
 DOMAIN-SUFFIX,game.weibo.cn,REJECT
+DOMAIN-SUFFIX,game.weibo.com,REJECT
 DOMAIN-SUFFIX,game2030.link,REJECT
 DOMAIN-SUFFIX,game3.down.sandai.net,REJECT
 DOMAIN-SUFFIX,game4all.biz,REJECT
@@ -46204,6 +46212,7 @@ DOMAIN-SUFFIX,gw5.push.mcp.weibo.cn,REJECT
 DOMAIN-SUFFIX,gw5i8o-cdn-settings.appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,gw5i8o-conversions.appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,gw5i8o-launches.appsflyersdk.com,REJECT
+DOMAIN-SUFFIX,gw6.push.mcp.weibo.cn,REJECT
 DOMAIN-SUFFIX,gw9pfv-cdn-settings.appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,gw9pfv-inapps.appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,gw9pfv-launches.appsflyersdk.com,REJECT
@@ -75680,6 +75689,7 @@ DOMAIN-SUFFIX,promos.makemytrip.com,REJECT
 DOMAIN-SUFFIX,promos.meetlocals.com,REJECT
 DOMAIN-SUFFIX,promostats.ru,REJECT
 DOMAIN-SUFFIX,promote-subscribe.forbes.com,REJECT
+DOMAIN-SUFFIX,promote.biz.weibo.cn,REJECT
 DOMAIN-SUFFIX,promote.caixin.com,REJECT
 DOMAIN-SUFFIX,promote.pair.com,REJECT
 DOMAIN-SUFFIX,promoted.soundcloud.com,REJECT
@@ -96600,6 +96610,7 @@ DOMAIN-SUFFIX,tuhvmsjljhisz.online,REJECT
 DOMAIN-SUFFIX,tui-group.com.102.122.2o7.net,REJECT
 DOMAIN-SUFFIX,tui.com.102.122.2o7.net,REJECT
 DOMAIN-SUFFIX,tui.gtimg.com,REJECT
+DOMAIN-SUFFIX,tui.weibo.com,REJECT
 DOMAIN-SUFFIX,tuia.cn,REJECT
 DOMAIN-SUFFIX,tuifly.com.102.122.2o7.net,REJECT
 DOMAIN-SUFFIX,tuiguang.178.com,REJECT
@@ -101241,6 +101252,7 @@ DOMAIN-SUFFIX,wavesnow.pro,REJECT
 DOMAIN-SUFFIX,waviesdaywork.cyou,REJECT
 DOMAIN-SUFFIX,wawsembira.com,REJECT
 DOMAIN-SUFFIX,wax.weibo.com,REJECT
+DOMAIN-SUFFIX,wax.weibo.com.cn,REJECT
 DOMAIN-SUFFIX,waxapushlite.com,REJECT
 DOMAIN-SUFFIX,waxcombeverich.rest,REJECT
 DOMAIN-SUFFIX,waxgsiqltpeaa.online,REJECT
@@ -101888,6 +101900,7 @@ DOMAIN-SUFFIX,wehtga-attr.appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,wehtga-cdn-settings.appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,wehtga-conversions.appsflyersdk.com,REJECT
 DOMAIN-SUFFIX,wehtga-launches.appsflyersdk.com,REJECT
+DOMAIN-SUFFIX,weibomingzi.com,REJECT
 DOMAIN-SUFFIX,weidianyuedu.com,REJECT
 DOMAIN-SUFFIX,weighedlourie.com,REJECT
 DOMAIN-SUFFIX,weightydesire.com,REJECT
@@ -106107,6 +106120,7 @@ DOMAIN-SUFFIX,zygrbnyipwvbe.site,REJECT
 DOMAIN-SUFFIX,zyichcksiqhqn.online,REJECT
 DOMAIN-SUFFIX,zyihldjutmvmh.online,REJECT
 DOMAIN-SUFFIX,zymicweanie.com,REJECT
+DOMAIN-SUFFIX,zymo.mps.weibo.com,REJECT
 DOMAIN-SUFFIX,zymominachierastrose.cfd,REJECT
 DOMAIN-SUFFIX,zync-stream.com,REJECT
 DOMAIN-SUFFIX,zypenetwork.com,REJECT

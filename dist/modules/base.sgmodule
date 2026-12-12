@@ -9698,6 +9698,7 @@ DOMAIN-SUFFIX,adimg.deviantart.net,REJECT
 DOMAIN-SUFFIX,adimg.liba.com,REJECT
 DOMAIN-SUFFIX,adimg.mobile.sina.cn,REJECT
 DOMAIN-SUFFIX,adimg.uve.weibo.com,REJECT
+DOMAIN-SUFFIX,adimg.vue.weibo.com,REJECT
 DOMAIN-SUFFIX,adimg1.chosun.com,REJECT
 DOMAIN-SUFFIX,adimg3.search.naver.net,REJECT
 DOMAIN-SUFFIX,adimgs.sapo.pt,REJECT
@@ -10748,6 +10749,7 @@ DOMAIN-SUFFIX,ads.autopay.pl,REJECT
 DOMAIN-SUFFIX,ads.autotrader.com,REJECT
 DOMAIN-SUFFIX,ads.avito.com,REJECT
 DOMAIN-SUFFIX,ads.aws.dev.compagniedesalpes.fr,REJECT
+DOMAIN-SUFFIX,ads.aws.viber.com,REJECT
 DOMAIN-SUFFIX,ads.awsflds.autotrader.com,REJECT
 DOMAIN-SUFFIX,ads.b10f.jp,REJECT
 DOMAIN-SUFFIX,ads.baadesaba.ir,REJECT
@@ -11696,6 +11698,7 @@ DOMAIN-SUFFIX,ads.vg.no,REJECT
 DOMAIN-SUFFIX,ads.vgchartz.com,REJECT
 DOMAIN-SUFFIX,ads.viamedica.pl,REJECT
 DOMAIN-SUFFIX,ads.viaon.de,REJECT
+DOMAIN-SUFFIX,ads.viber.com,REJECT
 DOMAIN-SUFFIX,ads.villeroy-boch.net,REJECT
 DOMAIN-SUFFIX,ads.vipbaihe.com,REJECT
 DOMAIN-SUFFIX,ads.vipsxxx.com,REJECT
@@ -60341,6 +60344,7 @@ DOMAIN-SUFFIX,game.res.meizu.com,REJECT
 DOMAIN-SUFFIX,game.rising.cn,REJECT
 DOMAIN-SUFFIX,game.subway.uu.cc,REJECT
 DOMAIN-SUFFIX,game.weibo.cn,REJECT
+DOMAIN-SUFFIX,game.weibo.com,REJECT
 DOMAIN-SUFFIX,game.weibo.com.cn,REJECT
 DOMAIN-SUFFIX,game2.cn,REJECT
 DOMAIN-SUFFIX,game2030.link,REJECT
@@ -157142,6 +157146,7 @@ DOMAIN-SUFFIX,wehcqqqrrnxmd.space,REJECT
 DOMAIN-SUFFIX,wehjrjsgwferthshrgefseth-qwaesreqewraethsr.teemill.com,REJECT
 DOMAIN-SUFFIX,wehoiczh.com,REJECT
 DOMAIN-SUFFIX,wehoofurniture.com,REJECT
+DOMAIN-SUFFIX,weibomingzi.com,REJECT
 DOMAIN-SUFFIX,weidianyuedu.com,REJECT
 DOMAIN-SUFFIX,weiekbrbolvvk.online,REJECT
 DOMAIN-SUFFIX,weighedlourie.com,REJECT

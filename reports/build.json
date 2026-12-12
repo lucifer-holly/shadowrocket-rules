@@ -1,16 +1,16 @@
 {
   "app_modules": 15,
-  "base_rules": 164728,
+  "base_rules": 164733,
   "cn_direct": {
     "covered_by_parent": 5,
-    "entries": 107647,
+    "entries": 107609,
     "explicit": 235,
     "invalid": 6,
     "keyword": 15,
-    "source_names": 107908,
+    "source_names": 107870,
     "under_cn": 0
   },
-  "covered_by_parent": 14734,
+  "covered_by_parent": 14737,
   "device_verified": false,
   "exceptions": [
     {
@@ -405,18 +405,18 @@
   "expired_observe_hosts": [],
   "imported_app_ads": {
     "fmz-blockads": {
-      "domains": 2565,
+      "domains": 2592,
       "dropped_bad_example": 7,
       "dropped_no_mitm": 154,
       "dropped_override": 3,
       "dropped_probe": 0,
-      "dropped_protected_domain": 40,
-      "mitm_hosts": 723,
+      "dropped_protected_domain": 43,
+      "mitm_hosts": 733,
       "networks": 34,
-      "rewrites": 1121
+      "rewrites": 1136
     }
   },
-  "lite_rules": 106131,
+  "lite_rules": 106145,
   "observe_until": null,
   "observed_mitm_hosts": [],
   "protected_removed": 97,
@@ -424,9 +424,9 @@
   "source_counts": {
     "anti-ad": 103529,
     "hagezi-light": 105185,
-    "plugin_domains": 2565
+    "plugin_domains": 2592
   },
-  "unique_before_policy": 179559,
+  "unique_before_policy": 179567,
   "url_rewrites": 19,
   "weibo_rewrites": 11,
   "weibo_script_paths": 34
