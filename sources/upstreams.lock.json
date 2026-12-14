@@ -1,12 +1,12 @@
 {
   "sources": {
     "anti-ad": {
-      "bytes": 3433570,
+      "bytes": 3377090,
       "license_sha256": "e38459549a64f11ecf1477053768ef89eb2939a9aa5573f51a31461086357a34",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-12-11T20:52:04+00:00",
-      "sha256": "bb6a1c194835207afb11c14665e3bfaa243900c70cecda2217febc807052a84e",
-      "source_timestamp": "2026-12-11T17:19:03+00:00",
+      "observed_at": "2026-12-14T20:52:52+00:00",
+      "sha256": "327e946fbfc935fd44f10ae30cd023e965ee93f881ce4a80d41d8707873e680e",
+      "source_timestamp": "2026-12-14T16:05:09+00:00",
       "url": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt"
     },
     "dnsmasq-china-list": {
