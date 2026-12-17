@@ -1,20 +1,20 @@
 {
   "sources": {
     "anti-ad": {
-      "bytes": 3377090,
+      "bytes": 3403381,
       "license_sha256": "e38459549a64f11ecf1477053768ef89eb2939a9aa5573f51a31461086357a34",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-12-14T20:52:52+00:00",
-      "sha256": "327e946fbfc935fd44f10ae30cd023e965ee93f881ce4a80d41d8707873e680e",
-      "source_timestamp": "2026-12-14T16:05:09+00:00",
+      "observed_at": "2026-12-17T10:58:19+00:00",
+      "sha256": "ce756a89cf5e521133c9b1e94a248e3d2debb385041c0ebb4ad4ea6048b8ba4c",
+      "source_timestamp": "2026-12-17T13:27:42+00:00",
       "url": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt"
     },
     "dnsmasq-china-list": {
-      "bytes": 3943198,
+      "bytes": 3948802,
       "license_sha256": "f9e00539c44942d94e3c6d20f0c90e63e810ea181b10f16a252c93e4ea5cefd7",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-12-16T15:23:59+00:00",
-      "sha256": "d9be1bea85b5b68d35f2eb1dcf7e7477c8499f03875f07acc9740e3f39a7dd9b",
+      "observed_at": "2026-12-17T10:58:19+00:00",
+      "sha256": "ff465956aa52629abce144d93235db4068838ca706f7b45781cf52a1872d47cf",
       "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf"
     },
     "fmz-blockads": {
