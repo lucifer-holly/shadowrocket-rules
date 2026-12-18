@@ -10,20 +10,20 @@
       "url": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt"
     },
     "dnsmasq-china-list": {
-      "bytes": 3948802,
+      "bytes": 3947422,
       "license_sha256": "f9e00539c44942d94e3c6d20f0c90e63e810ea181b10f16a252c93e4ea5cefd7",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-12-17T10:58:19+00:00",
-      "sha256": "ff465956aa52629abce144d93235db4068838ca706f7b45781cf52a1872d47cf",
+      "observed_at": "2026-12-18T10:33:06+00:00",
+      "sha256": "d0e5d5755e7682be8f74c44dc24ec2a6ca11f1f2734cd98dfd264e3b4152b1fe",
       "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf"
     },
     "fmz-blockads": {
-      "bytes": 473468,
+      "bytes": 473847,
       "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-12-12T19:39:53+00:00",
-      "sha256": "6bea2ff7310844ef142a5edd6d207e6a8ec423bd865fab38955ec56e5a98240e",
-      "source_timestamp": "2026-12-12T23:23:35+08:00",
+      "observed_at": "2026-12-18T10:33:06+00:00",
+      "sha256": "53fbaab9afe3390f73e7ee234da3fbdc9dee2f01e35c92a16ef0f1ee7ec27001",
+      "source_timestamp": "2026-12-18T17:48:44+08:00",
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAds.plugin"
     },
     "hagezi-light": {
