@@ -3,11 +3,11 @@
   "base_rules": 166954,
   "cn_direct": {
     "covered_by_parent": 5,
-    "entries": 107412,
+    "entries": 107350,
     "explicit": 235,
     "invalid": 6,
     "keyword": 15,
-    "source_names": 107673,
+    "source_names": 107611,
     "under_cn": 0
   },
   "covered_by_parent": 14749,

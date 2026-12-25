@@ -26,7 +26,7 @@
     "dist/modules/weibo.sgmodule": "4c8a60b6ebf990709837120ca2a8667299ca1fbcffd7ad8b32ef88d25d4c60e4",
     "dist/modules/youtube.sgmodule": "82f641f613dd7d1aa70a2c561aaaa97ca1edc934a6fe99e8356f168cf7169f2c",
     "dist/rules/base.list": "f3abf4639f9a37a516c9a7eb8168dbcbcf92d9516016386d0531d57559cb3438",
-    "dist/rules/cn-direct.txt": "9fa1cf657f5b960dee70e6b6e6f275259b0eacac6011fa3ef8c10491263e8984",
+    "dist/rules/cn-direct.txt": "40cb6ce47eb651add61bb33c505c00d9cbaa3ffbcbfcaf5ce9a146bf0ae14e73",
     "dist/rules/lite.list": "ea97b2e739628a192dc8ef8719c8529fd758970ebb2d066ef015efdb7a9801f8",
     "dist/scripts/response-cleaner.6b20dcae66dabac8f0768336668b4c3153d2f81cd156b20e730d88b672b829c9.js": "6b20dcae66dabac8f0768336668b4c3153d2f81cd156b20e730d88b672b829c9",
     "dist/scripts/response-cleaner.abcb8c4c7163d760017cbfda6efb7deedd4f41c9b8f347488461df5085933ddc.js": "abcb8c4c7163d760017cbfda6efb7deedd4f41c9b8f347488461df5085933ddc",
@@ -53,11 +53,11 @@
       "url": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt"
     },
     "dnsmasq-china-list": {
-      "bytes": 3941334,
+      "bytes": 3939020,
       "license_sha256": "f9e00539c44942d94e3c6d20f0c90e63e810ea181b10f16a252c93e4ea5cefd7",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-12-23T11:28:47+00:00",
-      "sha256": "2dff4aa4bd6a9d90de4d95bb2e741f1192917bc0222c119d60b0b9d7b27fdc74",
+      "observed_at": "2026-12-25T11:31:46+00:00",
+      "sha256": "480cb73504d5de7fd02d697e7b861a2de1e566f098666d1b23f40e88fa9dc300",
       "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/accelerated-domains.china.conf"
     },
     "fmz-blockads": {
