@@ -20,12 +20,12 @@
     "dist/modules/apps/xianyu.sgmodule": "f411cb0b68e29ac7b0179c092c8cf374616c2688230da9336727529f9ac86c2d",
     "dist/modules/apps/xiaohongshu.sgmodule": "39555ecded1a4d3b1be69c2ab95a1ae0fa94d17860ca52f1dd9dfa9efab4406e",
     "dist/modules/apps/zhihu.sgmodule": "9121a92f08f96854b1f2edf52c419f384a0e5ab4f919c117b7f656d427e55ba8",
-    "dist/modules/base.sgmodule": "7bc517de22ffee8b6b421c110db8ab169dec6ec5736b32547c157104693f0aed",
+    "dist/modules/base.sgmodule": "3872e3905d2c7e875bc4a0adae0e0511bdb6003a58b8d14108616f7157cc8683",
     "dist/modules/lite.sgmodule": "fc014ca1b2a3ccf5369f005f1ccfd8b034e946f8a6781773555720da18563cb1",
     "dist/modules/response-cleaner.sgmodule": "c9e964656b5e87543d9e06f5ccf87a87ed2c47aceda1acbdce64f586fcc5d5ba",
     "dist/modules/weibo.sgmodule": "4c8a60b6ebf990709837120ca2a8667299ca1fbcffd7ad8b32ef88d25d4c60e4",
     "dist/modules/youtube.sgmodule": "82f641f613dd7d1aa70a2c561aaaa97ca1edc934a6fe99e8356f168cf7169f2c",
-    "dist/rules/base.list": "f3abf4639f9a37a516c9a7eb8168dbcbcf92d9516016386d0531d57559cb3438",
+    "dist/rules/base.list": "d847bbc1bf76778e58d30b4d9e7232205dbaa902ba4a99b2d2cc4133606d5e7a",
     "dist/rules/cn-direct.txt": "40cb6ce47eb651add61bb33c505c00d9cbaa3ffbcbfcaf5ce9a146bf0ae14e73",
     "dist/rules/lite.list": "ea97b2e739628a192dc8ef8719c8529fd758970ebb2d066ef015efdb7a9801f8",
     "dist/scripts/response-cleaner.6b20dcae66dabac8f0768336668b4c3153d2f81cd156b20e730d88b672b829c9.js": "6b20dcae66dabac8f0768336668b4c3153d2f81cd156b20e730d88b672b829c9",
@@ -44,12 +44,12 @@
   "repository": "lucifer-holly/shadowrocket-rules",
   "sources": {
     "anti-ad": {
-      "bytes": 3465457,
+      "bytes": 3492498,
       "license_sha256": "e38459549a64f11ecf1477053768ef89eb2939a9aa5573f51a31461086357a34",
       "note": "Content-addressed snapshot; Git commit ID not resolved. Byte hashes are authoritative.",
-      "observed_at": "2026-12-23T11:28:47+00:00",
-      "sha256": "fd3daf0b73296b0ca42af90993b5eea452cdb80a3912daa000b72fd04ea58e2b",
-      "source_timestamp": "2026-12-23T07:24:43+00:00",
+      "observed_at": "2026-12-26T10:58:42+00:00",
+      "sha256": "49dc503e3aad7570e71a3d5d530f0d4a50024d40c64d6b8add98ef805abd1328",
+      "source_timestamp": "2026-12-26T07:05:55+00:00",
       "url": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt"
     },
     "dnsmasq-china-list": {
